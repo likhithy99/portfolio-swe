@@ -32,6 +32,118 @@ type Project = {
 const projects: Project[] = [
   {
     id: "01",
+    layer: "AI / LLM Platform",
+    title: "AutoLearn — OpenAI-Compatible AI Platform with an LLM Built from Scratch",
+    shortDescription:
+      "A multi-tenant, OpenAI-compatible AI platform — chat, tools, JSON mode, RAG, embeddings and self-retraining AutoML — running on an inference engine and GPT-style LLM I built from scratch.",
+    status: "completed",
+    tags: [
+      "Python",
+      "PyTorch",
+      "LLM",
+      "Transformers",
+      "FastAPI",
+      "RAG",
+      "LoRA",
+      "DPO",
+      "AutoML",
+      "SQLite",
+      "Stripe",
+      "Docker",
+      "Prometheus",
+    ],
+    github: "https://github.com/likhithy99/autolearn-api",
+    liveUrl: "https://likhithy99.github.io/autolearn-chat",
+    screenshots: [],
+    modalPath: "~/projects/autolearn",
+    detail: [
+      {
+        label: "overview",
+        content:
+          "A self-hosted AI platform that can be sold as an API: an OpenAI-compatible endpoint (the official openai SDKs work unchanged) plus AutoML, behind one set of API keys, billing plans and usage meters. It covers chat and completions with streaming, function calling, guaranteed-valid JSON output, embeddings, answers from customer documents with citations, per-customer custom models, the OpenAI Batch API, content moderation, and AutoML predictions that retrain themselves from feedback.",
+      },
+      {
+        label: "llm_from_scratch",
+        content:
+          "autolearn-llm is a GPT-style model built end to end in the repo: a streaming FineWeb-Edu data pipeline (quality filtering, deduplication, PII scrubbing), a 32k byte-level BPE tokenizer, a decoder transformer (RMSNorm, RoPE, grouped-query attention, SwiGLU, KV cache), and pretraining with bf16, torch.compile and multi-GPU DDP. A ~101M-parameter model was pretrained across free Kaggle 2× T4 sessions with checkpoint hand-off, then chat-tuned on SmolTalk (chat validation loss 1.24). Both the 101M and a 40M model are published on Hugging Face and run fully in the browser on the AutoLearn Chat site via transformers.js — no server, messages never leave the device.",
+      },
+      {
+        label: "inference_engine",
+        content:
+          "One inference engine written in the repo serves every model with no transformers dependency, loading open-weight safetensors (Qwen2 and Llama families) directly. Continuous batching lets concurrent requests share each forward pass with per-slot KV buffers, per-row RoPE and masks, and GQA without K/V copies — 1.9× throughput at 4 concurrent requests. A character-level JSON pushdown automaton constrains decoding so JSON output is always valid. The production model, autolearn-pro, is Qwen2.5-1.5B-Instruct served on this engine.",
+      },
+      {
+        label: "learning_from_feedback",
+        content:
+          "Each customer can get its own LoRA adapter trained on their examples and opted-in feedback, using SFT, DPO on correction-vs-bad-answer pairs, and replay to prevent forgetting. A held-out evaluation gate promotes a new version only if it beats the current one without regressing on general prompts; the API hot-swaps to it with rollback available. On the AutoML side, a background learner retrains on schedule, on degraded live accuracy, or on detected input drift, and a champion/challenger check on a fresh holdout decides promotion — on the UCI Adult Census drift demo live accuracy climbed from 0.730 to 0.815 with no manual retraining.",
+      },
+      {
+        label: "retrieval",
+        content:
+          "Knowledge bases use hybrid retrieval: BM25 via SQLite FTS5 plus a BERT embedding encoder written from scratch (bge-small weights), merged with reciprocal rank fusion — no extra vector service. On paraphrased questions with no shared keywords, keyword-only search found 0/4 right answers and hybrid found 3/4.",
+      },
+      {
+        label: "saas_layer",
+        content:
+          "Multi-tenant by design: API keys with roles, plans, quotas, per-key rate limits, per-tenant usage metering, an audit log, request IDs, JSON logs and Prometheus metrics. Stripe Checkout and webhooks onboard paying customers automatically (signature-verified, idempotent), with a self-service billing portal. Runs as one FastAPI service with Docker Compose for the API and the continual-learning worker, with tests in CI.",
+      },
+      {
+        label: "tech",
+        content:
+          "Python, PyTorch, FastAPI, SQLite (WAL, FTS5), LoRA, DPO, scikit-learn, Stripe, Docker, Prometheus, transformers.js, Hugging Face Hub, Kaggle GPUs.",
+      },
+    ],
+  },
+  {
+    id: "02",
+    layer: "AI / Full-Stack",
+    title: "Portfolio AI Assistant — RAG Chatbot About Me",
+    shortDescription:
+      "A RAG chatbot that answers questions about my background, grounded only in a curated knowledge base — React + Vite UI, a Vercel serverless backend, and Calendly booking.",
+    status: "in-progress",
+    tags: [
+      "RAG",
+      "LLM",
+      "Gemini",
+      "React",
+      "Vite",
+      "JavaScript",
+      "Vercel",
+      "Serverless",
+    ],
+    github: "https://github.com/likhithy99/portfolio-ai-assistant",
+    screenshots: [],
+    modalPath: "~/projects/portfolio-ai-assistant",
+    detail: [
+      {
+        label: "overview",
+        content:
+          "A retrieval-augmented chatbot that answers visitors' questions about my education, experience, projects and skills — grounded only in real data from a structured knowledge base, never invented. When it doesn't have a detail it says so and offers to connect the visitor with me directly.",
+      },
+      {
+        label: "how_it_works",
+        content:
+          "The browser calls a Vercel serverless function at /api/chat, the only component that holds the LLM API key. The function embeds the question, runs cosine-similarity search over precomputed knowledge-base embeddings, builds a prompt from the top matching chunks, and calls the LLM to return a grounded answer.",
+      },
+      {
+        label: "design_choices",
+        content:
+          "Precomputed embeddings stored as a JSON file instead of a vector database: the knowledge base is small, so embedding it once and doing similarity search in-process is free, fast and needs no external infrastructure — a good fit for serverless. Only the incoming question is embedded at request time. The LLM provider sits behind a swappable embed/chat interface (Gemini today). A CLI smoke test calls the same RAG function directly and prints retrieved chunks with similarity scores for quick retrieval checks.",
+      },
+      {
+        label: "frontend",
+        content:
+          "A full chat interface with suggested questions, markdown-rendered replies, typing indicator and graceful error handling, plus a \"Book a call\" button that opens Calendly's popup. Five original themes (Minimal, Synthwave, Terminal, Arcade, Comic) each work in dark and light mode, all driven by CSS custom properties, with animation disabled under prefers-reduced-motion.",
+      },
+      {
+        label: "status",
+        content:
+          "Knowledge base, RAG backend, chat UI and Calendly scheduling are complete. Production deployment on Vercel is the next phase.",
+      },
+    ],
+  },
+  {
+    id: "03",
     layer: "Observability",
     title: "Infrastructure Monitoring with Prometheus & Grafana",
     shortDescription:
@@ -76,7 +188,7 @@ const projects: Project[] = [
     ],
   },
   {
-    id: "02",
+    id: "04",
     layer: "Deployment Pipeline",
     title: "End-to-End Deployment Pipeline",
     shortDescription:
@@ -131,7 +243,7 @@ const projects: Project[] = [
     ],
   },
   {
-    id: "03",
+    id: "05",
     layer: "Orchestration",
     title: "Kubernetes Deployment with Helm",
     shortDescription:
@@ -191,7 +303,7 @@ const projects: Project[] = [
     ],
   },
   {
-    id: "04",
+    id: "06",
     layer: "GitOps",
     title: "GitOps Continuous Delivery with ArgoCD",
     shortDescription:
@@ -244,7 +356,7 @@ const projects: Project[] = [
     ],
   },
   {
-    id: "05",
+    id: "07",
     layer: "AI / MLOps",
     title: "RAG LLM Platform",
     shortDescription:
@@ -294,7 +406,7 @@ const projects: Project[] = [
     ],
   },
   {
-    id: "06",
+    id: "08",
     layer: "Backend / gRPC",
     title: "GateKeeper — gRPC Gateway with Custom Load Balancing",
     shortDescription:
@@ -351,7 +463,7 @@ const projects: Project[] = [
     ],
   },
   {
-    id: "07",
+    id: "09",
     layer: "Data Engineering",
     title: "Kafka Streaming ETL Pipeline",
     shortDescription:
@@ -404,7 +516,7 @@ const projects: Project[] = [
     ],
   },
   {
-    id: "08",
+    id: "10",
     layer: "Data Engineering",
     title: "Airflow Batch ETL Pipeline",
     shortDescription:
@@ -467,7 +579,7 @@ const projects: Project[] = [
     ],
   },
   {
-    id: "09",
+    id: "11",
     layer: "Data Science / ML",
     title: "TalentPulse — People Analytics Platform",
     shortDescription:
@@ -527,7 +639,7 @@ const projects: Project[] = [
     ],
   },
   {
-    id: "10",
+    id: "12",
     layer: "Data Science / NLP",
     title: "NLP Review Classification — Baseline vs Transformer",
     shortDescription:

@@ -50,12 +50,16 @@ const skillGroups = [
     ],
   },
   {
-    label: "NLP & Deep Learning",
+    label: "NLP, LLMs & Deep Learning",
     prefix: "nlp",
     skills: [
       "NLP",
       "Deep Learning",
       "Transformers (DistilBERT)",
+      "LLM Pretraining (from scratch)",
+      "Fine-tuning (LoRA, DPO)",
+      "RAG & Hybrid Retrieval",
+      "LLM Inference & Serving",
       "PyTorch",
       "Hugging Face",
       "Model Serving (FastAPI)",
