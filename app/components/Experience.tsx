@@ -10,6 +10,8 @@ type Role = {
   location: string;
   tags: string[];
   bullets: string[];
+  summary?: string;
+  focus?: string[];
 };
 
 const roles: Role[] = [
@@ -21,8 +23,18 @@ const roles: Role[] = [
     start: [2026, 6],
     end: [2026, 12],
     location: "",
-    tags: [],
-    bullets: [],
+    summary:
+      "I build AI products from start to finish: the data they learn from, the models and agents themselves, the checks that keep them honest, and the cloud systems that run them for real users.",
+    focus: ["RAG and search", "AI agents", "Fine tuning", "Evals and guardrails", "Production AI"],
+    tags: ["LLMs", "RAG", "AI Agents", "Vector Search", "Fine Tuning", "Evals", "Guardrails", "Python", "Docker", "Kubernetes", "CI/CD"],
+    bullets: [
+      "Build AI features that answer questions from company data, covering every step from cleaning and splitting documents to embeddings, vector search and ranking the best results.",
+      "Build AI agents that work through tasks step by step, calling tools and APIs to get real work done instead of just chatting.",
+      "Fine tune models on our own data, and build the datasets we use to train and test them.",
+      "Make AI answers trustworthy with automated quality tests, guardrails against prompt injection and unsafe output, and monitoring once features are live.",
+      "Ship it all to production, deploying and scaling the AI services in the cloud with Docker, Kubernetes and CI/CD while keeping them fast and affordable.",
+      "Build the data pipelines that feed the AI, plus the product features and APIs people actually use.",
+    ],
   },
   {
     company: "Globus Medical",
@@ -173,6 +185,18 @@ function RoleCard({ r, wide }: { r: Role; wide?: boolean }) {
           {r.location && <div className="text-xs mt-1" style={{ color: "var(--muted)" }}>{r.location}</div>}
         </div>
       </div>
+      {r.summary && (
+        <p className="mt-6 text-lg leading-relaxed max-w-3xl" style={{ color: "var(--ink)" }}>
+          {r.summary}
+        </p>
+      )}
+      {r.focus && (
+        <div className="flex flex-wrap gap-2 mt-5">
+          {r.focus.map((f) => (
+            <span key={f} className="chip" style={{ background: "var(--green-soft)", borderColor: "transparent", color: "var(--green-deep)", fontWeight: 600 }}>{f}</span>
+          ))}
+        </div>
+      )}
       {r.bullets.length > 0 && <ul className={`mt-6 grid gap-x-10 gap-y-3 ${wide ? "md:grid-cols-2" : ""}`}>
         {r.bullets.map((b) => (
           <li key={b} className="flex gap-3 text-[0.95rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
@@ -212,7 +236,7 @@ export default function Experience() {
 
         <div className="mt-5 grid lg:grid-cols-2 gap-5">
           {roles.map((r, i) => (
-            <RoleCard key={r.company} r={r} wide={i === 0 || i === roles.findIndex((x) => x.bullets.length > 0)} />
+            <RoleCard key={r.company} r={r} wide={i === 0 || i === roles.length - 1} />
           ))}
         </div>
       </div>
