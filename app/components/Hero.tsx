@@ -1,279 +1,204 @@
-"use client";
+import fs from "node:fs";
+import path from "node:path";
+import { projects } from "../data/projects";
+import { RESUME_URL } from "../data/site";
 
-import { useEffect, useState } from "react";
+/** Drop a portrait at public/me.png (transparent background looks best), me.webp or me.jpg. */
+function findPortrait(): string | null {
+  for (const name of ["me.png", "me.webp", "me.jpg", "me.jpeg"]) {
+    if (fs.existsSync(path.join(process.cwd(), "public", name))) return `/${name}`;
+  }
+  return null;
+}
 
-const lines = [
-  { prompt: "$ whoami", output: "Likhith Yogesh" },
-  { prompt: "$ cat role.txt", output: "Software Engineer | Cloud & DevOps" },
-  { prompt: "$ echo $LOCATION", output: "Boston, MA — Northeastern University" },
-  { prompt: "$ uptime", output: "MS Information Systems · Apr 2026" },
+export const heroStats = [
+  { value: "3+", label: "years shipping software in industry" },
+  { value: String(projects.length), label: "end-to-end projects, all on GitHub" },
+  { value: "3", label: "cloud & engineering certifications" },
 ];
 
+/** Shown when there is no portrait: a small animated deploy pipeline. */
+function PipelinePanel() {
+  const stages = [
+    { x: 40, label: "commit" },
+    { x: 150, label: "CI" },
+    { x: 260, label: "image" },
+    { x: 370, label: "k8s" },
+  ];
+  const bars = [38, 52, 44, 61, 49, 70, 58, 76, 66, 83, 72, 90];
+  return (
+    <div className="frame w-full max-w-[520px] ml-auto">
+      <div className="glass-strong rounded-2xl p-6">
+        <div className="flex items-center justify-between mb-5">
+          <span className="mono text-[11px] tracking-widest" style={{ color: "var(--muted)" }}>
+            PIPELINE · MAIN
+          </span>
+          <span className="flex items-center gap-2 mono text-[11px]" style={{ color: "var(--green)" }}>
+            <span className="live-dot" /> healthy
+          </span>
+        </div>
+        <svg viewBox="0 0 410 90" className="w-full" aria-hidden>
+          {stages.slice(0, -1).map((s, i) => (
+            <line
+              key={s.label}
+              x1={s.x + 22}
+              y1={34}
+              x2={stages[i + 1].x - 22}
+              y2={34}
+              stroke="var(--green)"
+              strokeWidth="2"
+              className="flow-line"
+            />
+          ))}
+          {stages.map((s, i) => (
+            <g key={s.label}>
+              <circle
+                cx={s.x}
+                cy={34}
+                r={20}
+                fill={i === stages.length - 1 ? "var(--green)" : "#fff"}
+                stroke="var(--green)"
+                strokeWidth="2"
+              />
+              <path
+                d={`M${s.x - 7} 34 l5 5 l9 -10`}
+                fill="none"
+                stroke={i === stages.length - 1 ? "#fff" : "var(--green)"}
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <text
+                x={s.x}
+                y={78}
+                textAnchor="middle"
+                fontSize="12"
+                fontFamily="var(--font-mono-face)"
+                fill="var(--ink-2)"
+              >
+                {s.label}
+              </text>
+            </g>
+          ))}
+        </svg>
+        <div className="mt-6 rounded-xl p-4" style={{ background: "rgba(255,255,255,0.7)", border: "1px solid var(--line)" }}>
+          <div className="flex items-baseline justify-between mb-3">
+            <span className="text-sm font-semibold">Requests / min</span>
+            <span className="mono text-[11px]" style={{ color: "var(--muted)" }}>p95 · 41 ms</span>
+          </div>
+          <div className="flex items-end gap-1.5 h-24">
+            {bars.map((h, i) => (
+              <div
+                key={i}
+                className="flex-1 rounded-t"
+                style={{
+                  height: `${h}%`,
+                  background:
+                    i === bars.length - 1 ? "var(--green)" : "rgba(var(--green-rgb), 0.18)",
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Hero() {
-  const [visibleLines, setVisibleLines] = useState(0);
-  const [typedOutput, setTypedOutput] = useState("");
-  const [currentLine, setCurrentLine] = useState(0);
-  const [phase, setPhase] = useState<"prompt" | "output" | "done">("prompt");
-
-  useEffect(() => {
-    if (visibleLines >= lines.length) return;
-
-    const line = lines[visibleLines];
-
-    if (phase === "prompt") {
-      const t = setTimeout(() => {
-        setPhase("output");
-      }, 300);
-      return () => clearTimeout(t);
-    }
-
-    if (phase === "output") {
-      const target = line.output;
-      if (typedOutput.length < target.length) {
-        const t = setTimeout(() => {
-          setTypedOutput(target.slice(0, typedOutput.length + 1));
-        }, 28);
-        return () => clearTimeout(t);
-      } else {
-        const t = setTimeout(() => {
-          setCurrentLine((c) => c + 1);
-          setVisibleLines((v) => v + 1);
-          setTypedOutput("");
-          setPhase("prompt");
-        }, 300);
-        return () => clearTimeout(t);
-      }
-    }
-  }, [visibleLines, phase, typedOutput, currentLine]);
+  const portrait = findPortrait();
 
   return (
-    <section
-      id="hero"
-      className="min-h-screen flex flex-col justify-center px-6 pt-24 pb-16 relative overflow-hidden"
-    >
-      {/* Background grid */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(var(--accent-rgb), 0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(var(--accent-rgb), 0.03) 1px, transparent 1px)
-          `,
-          backgroundSize: "48px 48px",
-        }}
-      />
-
-      {/* Radial glow */}
-      <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%)",
-        }}
-      />
-
-      <div className="max-w-6xl mx-auto w-full relative">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left: Text */}
-          <div>
-            {/* Label */}
-            <div
-              className="inline-flex items-center gap-2 font-mono text-xs tracking-widest mb-8 opacity-0 animate-fade-in-up delay-100"
-              style={{ color: "var(--accent)" }}
-            >
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{ background: "var(--accent)" }}
-              />
-              AVAILABLE FOR FULL-TIME ROLES · 2026
-            </div>
-
-            <h1
-              className="font-bold mb-4 leading-tight opacity-0 animate-fade-in-up delay-200"
-              style={{
-                fontSize: "clamp(2.5rem, 5vw, 4rem)",
-                color: "var(--text-primary)",
-                fontFamily: "var(--font-chakra)",
-                letterSpacing: "0.01em",
-              }}
-            >
-              Likhith{" "}
-              <span style={{ color: "var(--accent)" }} className="accent-glow">
-                Yogesh
-              </span>
-            </h1>
-
-            <p
-              className="font-mono text-xl mb-6 opacity-0 animate-fade-in-up delay-300"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              Software Engineer | Cloud &amp; DevOps
-            </p>
-
-            <p
-              className="text-base leading-relaxed mb-10 max-w-lg opacity-0 animate-fade-in-up delay-400"
-              style={{ color: "var(--text-secondary)", fontWeight: 300 }}
-            >
-              Software engineer focused on cloud infrastructure and DevOps. I build and
-              automate reliable, scalable systems — CI/CD pipelines, containerized
-              services, and cloud-native applications on AWS.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-4 opacity-0 animate-fade-in-up delay-500">
-              <a
-                href="#experience"
-                className="font-mono text-sm px-6 py-3 rounded transition-all duration-200"
-                style={{
-                  background: "var(--accent)",
-                  color: "var(--bg-primary)",
-                  fontWeight: 600,
-                }}
-                onMouseEnter={(e) => {
-                  (e.target as HTMLElement).style.background = "var(--accent-dim)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.target as HTMLElement).style.background = "var(--accent)";
-                }}
-              >
-                $ view experience
-              </a>
-              <a
-                href="#contact"
-                className="font-mono text-sm px-6 py-3 rounded transition-all duration-200"
-                style={{
-                  border: "1px solid rgba(var(--accent-rgb), 0.35)",
-                  color: "var(--accent)",
-                }}
-                onMouseEnter={(e) => {
-                  (e.target as HTMLElement).style.background = "rgba(var(--accent-rgb), 0.08)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.target as HTMLElement).style.background = "transparent";
-                }}
-              >
-                // get in touch
-              </a>
-              <a
-                href="https://drive.google.com/file/d/12JWA7mUdDsblbMG_6XZqPGgFpKu1TWn_/view?usp=drive_link"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-sm px-6 py-3 rounded transition-all duration-200"
-                style={{
-                  border: "1px solid rgba(var(--accent-rgb), 0.35)",
-                  color: "var(--accent)",
-                }}
-                onMouseEnter={(e) => {
-                  (e.target as HTMLElement).style.background = "rgba(var(--accent-rgb), 0.08)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.target as HTMLElement).style.background = "transparent";
-                }}
-              >
-                $ resume ↗
-              </a>
-            </div>
+    <section id="top" className="relative min-h-screen px-6 pt-32 pb-10 flex flex-col">
+      <div className="max-w-[1280px] mx-auto w-full flex-1 grid lg:grid-cols-[1.25fr_1fr] gap-10 items-center">
+        <div>
+          <div className="eyebrow rise" style={{ animationDelay: "60ms" }}>
+            Software engineer · Cloud / DevOps · AI systems
           </div>
-
-          {/* Right: Terminal block */}
-          <div
-            className="hud-corners opacity-0 animate-fade-in-up delay-400 rounded-xl overflow-hidden"
-            style={{
-              border: "1px solid var(--border)",
-              background: "var(--bg-secondary)",
-              fontFamily: "var(--font-jetbrains), monospace",
-              boxShadow: "0 0 40px rgba(var(--accent-rgb), 0.05)",
-            }}
+          <p
+            className="display mt-6 rise"
+            style={{ fontSize: "clamp(1.8rem, 3.2vw, 2.8rem)", color: "var(--green)", animationDelay: "120ms" }}
           >
-            {/* Terminal chrome */}
-            <div
-              className="flex items-center gap-2 px-4 py-3 border-b"
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                borderColor: "var(--border-subtle)",
-              }}
-            >
-              <span className="w-3 h-3 rounded-full" style={{ background: "#ff5f57" }} />
-              <span className="w-3 h-3 rounded-full" style={{ background: "#ffbd2e" }} />
-              <span className="w-3 h-3 rounded-full" style={{ background: "#28ca41" }} />
-              <span
-                className="ml-3 text-xs"
-                style={{ color: "var(--text-muted)" }}
-              >
-                likhith@cloud:~
-              </span>
+            Hi, I&apos;m
+          </p>
+          <h1
+            className="display rise"
+            style={{ fontSize: "clamp(4.5rem, 13vw, 11.5rem)", animationDelay: "180ms" }}
+          >
+            Likhith
+            <br />
+            Yogesh.
+          </h1>
+          <p
+            className="display mt-8 rise"
+            style={{ fontSize: "clamp(1.9rem, 3.4vw, 3rem)", lineHeight: 0.98, animationDelay: "260ms" }}
+          >
+            I build systems that
+            <br />
+            ship fast and <em>stay up.</em>
+          </p>
+        </div>
+
+        <div className="rise relative" style={{ animationDelay: "320ms" }}>
+          {portrait ? (
+            <div className="frame w-full max-w-[460px] ml-auto">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={portrait}
+                alt="Likhith Yogesh"
+                className="w-full h-auto block rounded-[28px]"
+                style={{
+                  aspectRatio: "4 / 5",
+                  objectFit: "cover",
+                  objectPosition: "top",
+                  background: portrait.endsWith(".png")
+                    ? "transparent"
+                    : "rgba(255,255,255,0.5)",
+                  boxShadow: portrait.endsWith(".png") ? "none" : "var(--shadow)",
+                }}
+              />
             </div>
+          ) : (
+            <PipelinePanel />
+          )}
+        </div>
+      </div>
 
-            {/* Terminal content */}
-            <div className="p-6 min-h-[280px]">
-              {lines.slice(0, visibleLines).map((line, i) => (
-                <div key={i} className="mb-3">
-                  <div className="flex items-center gap-2">
-                    <span style={{ color: "var(--accent)" }}>{line.prompt.split(" ")[0]}</span>
-                    <span style={{ color: "var(--text-secondary)" }}>
-                      {line.prompt.split(" ").slice(1).join(" ")}
-                    </span>
-                  </div>
-                  <div
-                    className="mt-1 ml-2"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {line.output}
-                  </div>
-                </div>
-              ))}
+      <div
+        className="max-w-[1280px] mx-auto w-full mt-12 grid md:grid-cols-[1fr_auto] gap-8 items-end rise"
+        style={{ animationDelay: "400ms" }}
+      >
+        <p className="max-w-lg text-lg leading-relaxed" style={{ color: "var(--ink-2)" }}>
+          AI Software Engineer at <strong>Ipser Labs</strong>. MS in Information
+          Systems from Northeastern, with earlier work at Infosys, Globus Medical
+          and L&amp;T — building cloud-native platforms, data pipelines and LLM
+          systems end to end.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a href="#work" className="btn btn--primary">
+            See my work
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+            Résumé
+          </a>
+        </div>
+      </div>
 
-              {/* Currently typing line */}
-              {visibleLines < lines.length && (
-                <div className="mb-3">
-                  <div className="flex items-center gap-2">
-                    <span style={{ color: "var(--accent)" }}>
-                      {lines[visibleLines].prompt.split(" ")[0]}
-                    </span>
-                    <span style={{ color: "var(--text-secondary)" }}>
-                      {lines[visibleLines].prompt.split(" ").slice(1).join(" ")}
-                    </span>
-                  </div>
-                  {phase === "output" && (
-                    <div className="mt-1 ml-2" style={{ color: "var(--text-primary)" }}>
-                      {typedOutput}
-                      <span className="cursor-blink" style={{ color: "var(--accent)" }}>
-                        ▌
-                      </span>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Idle cursor after done */}
-              {visibleLines >= lines.length && (
-                <div className="flex items-center gap-2 mt-2">
-                  <span style={{ color: "var(--accent)" }}>$</span>
-                  <span
-                    className="cursor-blink"
-                    style={{ color: "var(--accent)" }}
-                  >
-                    ▌
-                  </span>
-                </div>
-              )}
-            </div>
+      <div
+        className="max-w-[1280px] mx-auto w-full mt-10 pt-6 grid grid-cols-3 gap-6 rise"
+        style={{ borderTop: "1px solid var(--line)", animationDelay: "480ms" }}
+      >
+        {heroStats.map((s) => (
+          <div key={s.label} className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span className="display" style={{ fontSize: "clamp(2.4rem, 4vw, 3.4rem)" }}>
+              {s.value}
+            </span>
+            <span className="text-sm leading-snug max-w-[180px]" style={{ color: "var(--muted)" }}>
+              {s.label}
+            </span>
           </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div
-          className="absolute bottom-[-60px] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 animate-fade-in-up delay-600"
-          style={{ color: "var(--text-muted)" }}
-        >
-          <span className="font-mono text-xs">scroll</span>
-          <div
-            className="w-px h-12"
-            style={{
-              background:
-                "linear-gradient(to bottom, var(--accent), transparent)",
-            }}
-          />
-        </div>
+        ))}
       </div>
     </section>
   );

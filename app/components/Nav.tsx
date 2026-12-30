@@ -1,185 +1,165 @@
 "use client";
 
-import { useState, useEffect } from "react";
-
-const RESUME_URL =
-  "https://drive.google.com/file/d/12JWA7mUdDsblbMG_6XZqPGgFpKu1TWn_/view?usp=drive_link";
+import { useEffect, useState } from "react";
+import { EMAIL, RESUME_URL } from "../data/site";
 
 const navItems = [
-  { label: "~/about", href: "#about" },
-  { label: "$ experience", href: "#experience" },
-  { label: "$ projects", href: "#projects" },
-  { label: "~/skills", href: "#skills" },
-  { label: "// contact", href: "#contact" },
+  { label: "Work", id: "work" },
+  { label: "About", id: "about" },
+  { label: "Experience", id: "experience" },
+  { label: "Skills", id: "skills" },
+  { label: "Contact", id: "contact" },
 ];
+
+export function Monogram({ size = 36 }: { size?: number }) {
+  return (
+    <span
+      aria-hidden
+      className="inline-flex items-center justify-center shrink-0"
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size * 0.32,
+        background: "var(--green)",
+        color: "#fff",
+        fontFamily: "var(--font-display-face)",
+        fontStretch: "68%",
+        fontWeight: 800,
+        fontSize: size * 0.5,
+        letterSpacing: "-0.02em",
+        boxShadow: "0 6px 16px -8px rgba(var(--green-rgb), 0.9)",
+      }}
+    >
+      LY
+    </span>
+  );
+}
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    navItems.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <nav
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-      style={{
-        background: scrolled
-          ? "rgba(var(--bg-primary-rgb), 0.92)"
-          : "transparent",
-        backdropFilter: scrolled ? "blur(12px)" : "none",
-        borderBottom: scrolled
-          ? "1px solid rgba(var(--accent-rgb), 0.1)"
-          : "none",
-      }}
-    >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <a
-          href="#hero"
-          className="font-mono font-bold text-sm tracking-widest"
-          style={{ color: "var(--accent)" }}
-        >
-          <span style={{ color: "var(--text-secondary)" }}>~/</span>
-          likhith
-          <span className="cursor-blink" style={{ color: "var(--accent)" }}>
-            _
+    <header className="fixed top-0 inset-x-0 z-50 px-4 pt-4">
+      <nav
+        aria-label="Main"
+        className="glass-strong mx-auto flex items-center justify-between rounded-full transition-all duration-500"
+        style={{
+          maxWidth: scrolled ? 860 : 1280,
+          padding: scrolled ? "8px 8px 8px 14px" : "12px 12px 12px 22px",
+        }}
+      >
+        <a href="#top" className="flex items-center gap-3" aria-label="Back to top">
+          <Monogram size={scrolled ? 32 : 38} />
+          <span
+            className="display hidden sm:inline transition-all duration-500"
+            style={{
+              fontSize: "1.55rem",
+              lineHeight: 1,
+              maxWidth: scrolled ? 0 : 260,
+              opacity: scrolled ? 0 : 1,
+              overflow: "hidden",
+              whiteSpace: "nowrap",
+            }}
+          >
+            Likhith Yogesh
           </span>
         </a>
 
-        {/* Desktop: nav links + resume button grouped on the right */}
-        <div className="hidden md:flex items-center gap-8">
-          <ul className="flex items-center gap-8 list-none m-0 p-0">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="nav-link font-mono text-xs tracking-wider"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <ul className="hidden md:flex items-center gap-7 list-none m-0 p-0">
+          {navItems.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                className="nav-link"
+                aria-current={active === item.id ? "true" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          {/* Divider */}
-          <div
-            className="h-4 w-px"
-            style={{ background: "rgba(var(--accent-rgb), 0.2)" }}
-          />
-
-          {/* Resume button */}
+        <div className="hidden md:flex items-center gap-4">
           <a
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs px-3.5 py-2 rounded transition-all duration-200"
+            className="nav-link font-semibold"
             style={{
-              border: "1px solid rgba(var(--accent-rgb), 0.4)",
-              color: "var(--accent)",
-            }}
-            onMouseEnter={(e) => {
-              const el = e.currentTarget as HTMLElement;
-              el.style.background = "rgba(var(--accent-rgb), 0.1)";
-              el.style.borderColor = "rgba(var(--accent-rgb), 0.65)";
-            }}
-            onMouseLeave={(e) => {
-              const el = e.currentTarget as HTMLElement;
-              el.style.background = "transparent";
-              el.style.borderColor = "rgba(var(--accent-rgb), 0.4)";
+              color: "var(--ink)",
+              display: scrolled ? "none" : undefined,
             }}
           >
-            $ resume
+            Résumé
+          </a>
+          <a href={`mailto:${EMAIL}`} className="btn btn--primary" style={{ padding: "0.7rem 1.3rem" }}>
+            Email me
           </a>
         </div>
 
-        {/* Mobile hamburger */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-1"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
+          className="md:hidden btn btn--ghost btn--icon"
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
         >
-          <span
-            className="block w-5 h-px transition-all duration-200"
-            style={{
-              background: "var(--text-secondary)",
-              transform: menuOpen
-                ? "rotate(45deg) translate(3px, 3px)"
-                : "none",
-            }}
-          />
-          <span
-            className="block w-5 h-px transition-all duration-200"
-            style={{
-              background: "var(--text-secondary)",
-              opacity: menuOpen ? 0 : 1,
-            }}
-          />
-          <span
-            className="block w-5 h-px transition-all duration-200"
-            style={{
-              background: "var(--text-secondary)",
-              transform: menuOpen
-                ? "rotate(-45deg) translate(3px, -3px)"
-                : "none",
-            }}
-          />
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            {menuOpen ? (
+              <path d="M6 6l12 12M18 6L6 18" />
+            ) : (
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            )}
+          </svg>
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile dropdown */}
       {menuOpen && (
-        <div
-          className="md:hidden px-6 pb-6 pt-2"
-          style={{
-            background: "rgba(var(--bg-primary-rgb), 0.98)",
-            borderBottom: "1px solid var(--border)",
-          }}
-        >
+        <div className="md:hidden glass-strong mx-auto mt-3 rounded-3xl p-6" style={{ maxWidth: 1280 }}>
           <ul className="flex flex-col gap-4 list-none m-0 p-0">
             {navItems.map((item) => (
-              <li key={item.href}>
+              <li key={item.id}>
                 <a
-                  href={item.href}
-                  className="font-mono text-sm"
-                  style={{ color: "var(--text-secondary)" }}
+                  href={`#${item.id}`}
+                  className="display block"
+                  style={{ fontSize: "2.2rem" }}
                   onClick={() => setMenuOpen(false)}
                 >
                   {item.label}
                 </a>
               </li>
             ))}
-
-            {/* Divider */}
-            <li
-              className="h-px"
-              style={{ background: "var(--border-subtle)" }}
-              aria-hidden
-            />
-
-            {/* Resume */}
-            <li>
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-sm px-4 py-2 rounded transition-all duration-200"
-                style={{
-                  border: "1px solid rgba(var(--accent-rgb), 0.4)",
-                  color: "var(--accent)",
-                }}
-                onClick={() => setMenuOpen(false)}
-              >
-                $ resume ↗
-              </a>
-            </li>
           </ul>
+          <div className="flex flex-wrap gap-3 mt-6">
+            <a href={`mailto:${EMAIL}`} className="btn btn--primary">Email me</a>
+            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+              Résumé ↗
+            </a>
+          </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

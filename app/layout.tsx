@@ -1,36 +1,44 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { JetBrains_Mono } from "next/font/google";
-import { Chakra_Petch } from "next/font/google";
+import { Archivo, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import CursorTracker from "./components/CursorTracker";
+import RevealObserver from "./components/RevealObserver";
 
-const inter = Inter({
-  variable: "--font-inter",
+const display = Archivo({
+  variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  axes: ["wdth"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
+const body = Hanken_Grotesk({
+  variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const chakraPetch = Chakra_Petch({
-  variable: "--font-chakra",
+const mono = JetBrains_Mono({
+  variable: "--font-mono-face",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Likhith Yogesh — Cloud & DevOps Engineer",
+  title: "Likhith Yogesh — Software Engineer · Cloud, DevOps & AI Systems",
   description:
-    "Software Engineer specializing in cloud infrastructure, DevOps, and distributed systems. MS Information Systems at Northeastern University.",
-  keywords: ["cloud engineer", "devops", "aws", "kubernetes", "terraform", "software engineer"],
+    "Software engineer building cloud infrastructure, DevOps pipelines, data platforms and AI systems. MS Information Systems, Northeastern University.",
+  keywords: [
+    "software engineer",
+    "cloud engineer",
+    "devops",
+    "kubernetes",
+    "terraform",
+    "llm",
+    "rag",
+    "mlops",
+  ],
   openGraph: {
-    title: "Likhith Yogesh — Cloud & DevOps Engineer",
-    description: "Software Engineer specializing in cloud infrastructure, DevOps, and distributed systems.",
+    title: "Likhith Yogesh — Software Engineer · Cloud, DevOps & AI Systems",
+    description:
+      "Cloud infrastructure, DevOps pipelines, data platforms and AI systems.",
     type: "website",
   },
 };
@@ -43,10 +51,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${chakraPetch.variable} h-full`}
+      className={`${display.variable} ${body.variable} ${mono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col antialiased">
-        <CursorTracker />
+        <div className="backdrop" aria-hidden>
+          <div className="backdrop__blob backdrop__blob--a" />
+          <div className="backdrop__blob backdrop__blob--b" />
+          <div className="backdrop__blob backdrop__blob--c" />
+        </div>
+        <a
+          href="#work"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] btn btn--primary"
+        >
+          Skip to content
+        </a>
+        <RevealObserver />
         {children}
       </body>
     </html>
