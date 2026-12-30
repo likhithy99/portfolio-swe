@@ -17,7 +17,7 @@ const roles: Role[] = [
     company: "Ipser Labs",
     logo: "",
     role: "AI Software Engineer",
-    period: "Jun 2026 – Present",
+    period: "Jun 2026 to Present",
     start: [2026, 6],
     end: [2026, 12],
     location: "",
@@ -28,49 +28,49 @@ const roles: Role[] = [
     company: "Globus Medical",
     logo: "/globus_logo.png",
     role: "Software Engineer Intern",
-    period: "Sep 2025 – Dec 2025",
+    period: "Sep 2025 to Dec 2025",
     start: [2025, 9],
     end: [2025, 12],
     location: "",
     tags: ["Docker", "AWS", "GitHub Actions", "Terraform", "Prometheus", "Grafana"],
     bullets: [
-      "Containerized backend services with Docker and deployed them to AWS, standardizing local and cloud environments across the team.",
-      "Built CI/CD pipelines in GitHub Actions to automate build, test, and deployment, improving release consistency.",
-      "Provisioned cloud infrastructure with Terraform, enabling repeatable, version-controlled environment setup.",
-      "Implemented monitoring and alerting with Prometheus and Grafana to surface service health and reduce time to detect issues.",
-      "Collaborated in an Agile team on code reviews and reliability improvements across containerized services.",
+      "Packaged our backend services with Docker and moved them to AWS, so they ran the same way on every laptop and in the cloud.",
+      "Built GitHub Actions pipelines that build, test and deploy every change, so releases no longer depended on manual steps.",
+      "Set up our cloud infrastructure with Terraform, so any environment could be rebuilt exactly and every change was tracked.",
+      "Added monitoring and alerts with Prometheus and Grafana, so we found out about problems sooner.",
+      "Worked in an Agile team on code reviews and reliability fixes.",
     ],
   },
   {
     company: "Infosys",
     logo: "/infosys_logo.png",
     role: "Senior Systems Engineer",
-    period: "Aug 2021 – Dec 2023",
+    period: "Aug 2021 to Dec 2023",
     start: [2021, 8],
     end: [2023, 12],
     location: "Bangalore, India",
     tags: ["Java", "Python", "SQL", "Microservices", "CI/CD", "Shell"],
     bullets: [
-      "Developed and maintained backend services in Java and Python supporting enterprise-scale client systems.",
-      "Automated deployment and operational workflows with shell scripting and CI/CD tooling, reducing manual release effort.",
-      "Designed and optimized SQL queries and schemas to improve application performance.",
-      "Built and deployed microservices to improve modularity and scalability of client applications.",
-      "Partnered with cross-functional teams to troubleshoot production incidents and improve system stability.",
+      "Built and looked after backend services in Java and Python for large enterprise clients.",
+      "Automated deployments and routine operations work with shell scripts and CI/CD, cutting down on manual release work.",
+      "Rewrote slow SQL queries and improved database designs to make applications faster.",
+      "Split parts of client applications into microservices, so they were easier to change and scale.",
+      "Worked with other teams to fix production issues and make systems more stable.",
     ],
   },
   {
     company: "Larsen & Toubro",
     logo: "/lt_logo.png",
     role: "Software Engineer Intern",
-    period: "May 2020 – Aug 2020",
+    period: "May 2020 to Aug 2020",
     start: [2020, 5],
     end: [2020, 8],
     location: "Mumbai, India",
     tags: ["Python", "Automation", "Backend"],
     bullets: [
-      "Built Python automation scripts to streamline repetitive engineering tasks.",
-      "Contributed to application development following team coding standards and version control practices.",
-      "Assisted with testing and debugging to improve software quality and reliability.",
+      "Wrote Python scripts that took care of repetitive engineering tasks automatically.",
+      "Helped build application features, following the team's coding and version control practices.",
+      "Helped test and debug the software to make it more reliable.",
     ],
   },
 ];
@@ -197,7 +197,7 @@ export default function Experience() {
         <SectionHead
           num="03"
           label="Experience"
-          intro="An engineering degree, an internship at L&T, two-plus years at Infosys, a master's at Northeastern, DevOps work at Globus Medical — and now AI engineering at Ipser Labs."
+          intro="It started with a computer science degree and an internship at L&T. Then over two years at Infosys, a master's at Northeastern, cloud and DevOps work at Globus Medical, and now AI engineering at Ipser Labs."
         >
           From backend
           <br />

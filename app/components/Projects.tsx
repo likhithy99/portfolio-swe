@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { projects, type LatencyBar, type Project } from "../data/projects";
+import { projects, type Project } from "../data/projects";
 import SectionHead from "./SectionHead";
 
 // ─── Categories ───────────────────────────────────────────────────────────────
@@ -113,31 +113,22 @@ function Preview({ project }: { project: Project }) {
   );
 }
 
-// ─── Latency chart (used in some case studies) ───────────────────────────────
+// ─── Small bar chart (used in some stories) ──────────────────────────────────
 
-function LatencyChart({ bars }: { bars: LatencyBar[] }) {
-  const max = Math.max(...bars.map((b) => b.value));
+function BarChart({ chart }: { chart: NonNullable<Project["chart"]> }) {
+  const max = Math.max(...chart.bars.map((b) => b.value));
   return (
-    <div className="mt-4 rounded-2xl px-6 pt-5 pb-4" style={{ background: "rgba(255,255,255,0.7)", border: "1px solid var(--line)" }}>
-      <div className="flex items-end justify-center gap-10" style={{ height: 124 }}>
-        {bars.map((bar) => (
-          <div key={bar.label} className="flex flex-col items-center gap-2">
-            <span className="mono text-xs" style={{ color: "var(--green)" }}>{bar.value} ms</span>
-            <div
-              style={{
-                width: 44,
-                height: Math.max(4, Math.round((bar.value / max) * 80)),
-                background: "var(--green)",
-                borderRadius: "6px 6px 0 0",
-              }}
-            />
-            <span className="mono text-xs" style={{ color: "var(--muted)" }}>{bar.label}</span>
+    <div className="mt-8 rounded-2xl px-6 pt-6 pb-5" style={{ background: "rgba(255,255,255,0.7)", border: "1px solid var(--line)" }}>
+      <div className="flex items-end justify-center gap-8 sm:gap-14" style={{ height: 150 }}>
+        {chart.bars.map((bar) => (
+          <div key={bar.label} className="flex flex-col items-center gap-2 w-24">
+            <span className="mono text-xs" style={{ color: "var(--green)" }}>{bar.value} {chart.unit}</span>
+            <div style={{ width: 44, height: Math.max(4, Math.round((bar.value / max) * 80)), background: "var(--green)", borderRadius: "6px 6px 0 0" }} />
+            <span className="text-xs text-center leading-tight" style={{ color: "var(--muted)" }}>{bar.label}</span>
           </div>
         ))}
       </div>
-      <p className="mt-3 mono text-[11px] text-center" style={{ color: "var(--muted)" }}>
-        latency (ms) · measured locally with ghz
-      </p>
+      <p className="mt-4 text-xs text-center" style={{ color: "var(--muted)" }}>{chart.caption}</p>
     </div>
   );
 }
@@ -185,9 +176,9 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       >
         <div className="sticky top-0 z-10 flex items-center justify-between px-6 sm:px-10 py-5" style={{ background: "rgba(246,248,243,0.92)", borderBottom: "1px solid var(--line)", backdropFilter: "blur(10px)" }}>
           <span className="eyebrow">
-            <b>{project.id}</b> {project.layer}
+            <b>{project.id}</b> {project.kicker}
           </span>
-          <button ref={closeRef} onClick={onClose} className="btn btn--ghost btn--icon" aria-label="Close case study">
+          <button ref={closeRef} onClick={onClose} className="btn btn--ghost btn--icon" aria-label="Close">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         </div>
@@ -196,8 +187,8 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           <h3 className="display" style={{ fontSize: "clamp(2.4rem, 5vw, 4rem)" }}>
             {project.title}
           </h3>
-          <p className="mt-5 text-lg leading-relaxed" style={{ color: "var(--ink-2)" }}>
-            {project.shortDescription}
+          <p className="mt-6 text-lg sm:text-xl leading-relaxed" style={{ color: "var(--ink-2)" }}>
+            {project.story}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mt-6">
@@ -241,25 +232,22 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </div>
           )}
 
-          <div className="mt-12 space-y-10">
-            {project.detail.map((section, i) => (
-              <div key={section.label} className="grid sm:grid-cols-[160px_1fr] gap-3 sm:gap-8">
-                <div className="mono text-[11px] tracking-widest uppercase pt-1" style={{ color: "var(--green)" }}>
-                  {String(i + 1).padStart(2, "0")} · {section.label.replace(/_/g, " ")}
-                </div>
-                <div>
-                  <p className="leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                    {section.content}
-                  </p>
-                  {section.latencyChart && <LatencyChart bars={section.latencyChart} />}
-                </div>
-              </div>
-            ))}
+          <div className="mt-12">
+            <div className="eyebrow mb-6">What I built and learned</div>
+            <ul className="space-y-4 list-none p-0 m-0">
+              {project.built.map((b, i) => (
+                <li key={i} className="flex gap-4 leading-relaxed" style={{ color: "var(--ink-2)" }}>
+                  <span className="mono text-xs pt-1 shrink-0" style={{ color: "var(--green)" }}>{String(i + 1).padStart(2, "0")}</span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+            {project.chart && <BarChart chart={project.chart} />}
           </div>
 
           <div className="mt-12 pt-8" style={{ borderTop: "1px solid var(--line)" }}>
             <div className="mono text-[11px] tracking-widest uppercase mb-4" style={{ color: "var(--muted)" }}>
-              Stack
+              Built with
             </div>
             <div className="flex flex-wrap gap-2">
               {project.tags.map((t) => (
@@ -282,7 +270,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         onClick={onOpen}
         className="block w-full rounded-[18px] overflow-hidden text-left"
         style={{ aspectRatio: "16 / 10", border: "1px solid var(--line)" }}
-        aria-label={`Open case study: ${project.title}`}
+        aria-label={`Read the story: ${project.title}`}
       >
         <Preview project={project} />
       </button>
@@ -300,14 +288,19 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             {project.title}
           </button>
         </h3>
-        <p className="mt-3 text-[0.92rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
-          {project.shortDescription}
+        <p className="mt-3 text-[0.95rem] leading-relaxed" style={{ color: "var(--ink-2)" }}>
+          {project.hook}
         </p>
         <div className="flex flex-wrap gap-1.5 mt-4">
+          {project.highlights.map((h) => (
+            <span key={h} className="chip" style={{ background: "var(--green-soft)", borderColor: "transparent", color: "var(--green-deep)", fontWeight: 600, fontSize: "0.75rem" }}>{h}</span>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-1.5 mt-2">
           {project.tags.slice(0, 4).map((t) => (
             <span key={t} className="chip chip--mono">{t}</span>
           ))}
-          {project.tags.length > 4 && <span className="chip chip--mono">+{project.tags.length - 4}</span>}
+          {project.tags.length > 4 && <span className="chip chip--mono">and {project.tags.length - 4} more</span>}
         </div>
         <div className="mt-auto pt-5 flex items-center justify-between gap-3">
           <span className="flex items-center gap-2 text-xs" style={{ color: "var(--muted)" }}>
@@ -316,7 +309,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             {project.liveUrl && " · Live"}
           </span>
           <button onClick={onOpen} className="link-arrow">
-            Case study <Arrow size={14} />
+            Read the story <Arrow size={14} />
           </button>
         </div>
       </div>
@@ -360,7 +353,7 @@ export default function Projects() {
         <SectionHead
           num="01"
           label="Selected work"
-          intro="Cloud infrastructure, data pipelines and AI systems — each built end to end and open on GitHub. Open a card for the full case study."
+          intro="AI products, cloud setups and data pipelines I built from start to finish. Pick any card to read the story behind it."
         >
           Systems I&apos;ve
           <br />

@@ -45,9 +45,9 @@ export default function Contact() {
           <div className="mt-10 grid lg:grid-cols-[1.1fr_1fr] gap-10 items-end">
             <div>
               <p className="text-lg leading-relaxed max-w-lg" style={{ color: "rgba(238,243,234,0.78)" }}>
-                Always happy to talk about AI systems, cloud infrastructure,
-                platform engineering and DevOps — whether it&apos;s a role, a
-                collaboration or just an interesting problem.
+                I&apos;m always happy to talk about AI, cloud or DevOps. Whether
+                it&apos;s a job, a project idea or just an interesting problem, send
+                me a message.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a href={`mailto:${EMAIL}`} className="btn" style={{ background: "#9fe07a", color: "#102016" }}>

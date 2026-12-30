@@ -22,9 +22,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Likhith Yogesh — Software Engineer · Cloud, DevOps & AI Systems",
+  title: "Likhith Yogesh | AI Software Engineer",
   description:
-    "Software engineer building cloud infrastructure, DevOps pipelines, data platforms and AI systems. MS Information Systems, Northeastern University.",
+    "AI Software Engineer at Ipser Labs. I build AI products, cloud setups and data pipelines. MS in Information Systems, Northeastern University.",
   keywords: [
     "software engineer",
     "cloud engineer",
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     "mlops",
   ],
   openGraph: {
-    title: "Likhith Yogesh — Software Engineer · Cloud, DevOps & AI Systems",
+    title: "Likhith Yogesh | AI Software Engineer",
     description:
-      "Cloud infrastructure, DevOps pipelines, data platforms and AI systems.",
+      "I build AI products, cloud setups and data pipelines.",
     type: "website",
   },
 };

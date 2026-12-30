@@ -4,23 +4,23 @@ const principles = [
   {
     k: "Automate",
     title: "Automate the path to production",
-    body: "If a release needs a checklist, it needs a pipeline. CI/CD, infrastructure as code and repeatable environments come first.",
+    body: "If shipping something needs a checklist, it needs a pipeline instead. I automate the boring steps so nobody has to remember them.",
   },
   {
     k: "Observe",
-    title: "Measure before trusting it",
-    body: "Metrics, dashboards and alerts are part of the feature. I want to know a service is unhealthy before its users do.",
+    title: "Watch it once it ships",
+    body: "Dashboards and alerts are part of the job, not an extra. I want to know something is broken before the people using it do.",
   },
   {
     k: "Own",
-    title: "Build it end to end",
-    body: "From data and models to APIs, containers and Kubernetes — I like owning a system across every layer it touches.",
+    title: "Own the whole thing",
+    body: "I like following a project through every layer: the data, the model, the API, the servers it runs on, and the monitoring that keeps it healthy.",
   },
 ];
 
 const interests = [
   "Cloud infrastructure",
-  "CI/CD automation",
+  "Automated deployments",
   "Kubernetes & GitOps",
   "Infrastructure as code",
   "Observability & SRE",
@@ -33,12 +33,12 @@ const education = [
   {
     school: "Northeastern University",
     degree: "MS, Information Systems",
-    meta: "Boston, MA · Jan 2024 – Apr 2026",
+    meta: "Boston, MA · Jan 2024 to Apr 2026",
   },
   {
     school: "NMAM University",
     degree: "BE, Computer Science",
-    meta: "Aug 2017 – Jun 2021",
+    meta: "Aug 2017 to Jun 2021",
   },
 ];
 
@@ -51,20 +51,21 @@ export default function About() {
           label="About"
           intro={
             <>
-              I&apos;m an AI Software Engineer at <strong>Ipser Labs</strong>. Before
-              that I worked at <strong>Globus Medical</strong>, <strong>Infosys</strong> and{" "}
-              <strong>Larsen &amp; Toubro</strong> across the whole software lifecycle —
-              building applications, automating deployments and improving reliability —
-              and that cloud and DevOps foundation now carries into data platforms and
-              LLM systems.
+              I&apos;m an AI Software Engineer at <strong>Ipser Labs</strong>. I started
+              out writing backend code at <strong>Infosys</strong> and{" "}
+              <strong>Larsen &amp; Toubro</strong>, then moved into cloud and DevOps at{" "}
+              <strong>Globus Medical</strong>. Along the way I got hooked on the
+              question of how software gets from a laptop to the real world and stays
+              running there. Now I bring that same habit to AI: I don&apos;t just want a
+              model that works in a notebook, I want a product people can rely on.
             </>
           }
         >
-          From enterprise
+          From backend
           <br />
-          code to <em>cloud-native</em>
+          code to <em>AI</em>
           <br />
-          AI systems
+          products
         </SectionHead>
 
         <div className="mt-16 grid lg:grid-cols-3 gap-5">

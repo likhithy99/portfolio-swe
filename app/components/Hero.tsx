@@ -12,9 +12,9 @@ function findPortrait(): string | null {
 }
 
 export const heroStats = [
-  { value: "3+", label: "years shipping software in industry" },
-  { value: String(projects.length), label: "end-to-end projects, all on GitHub" },
-  { value: "3", label: "cloud & engineering certifications" },
+  { value: "3+", label: "years building software at real companies" },
+  { value: String(projects.length), label: "projects you can explore below" },
+  { value: "3", label: "cloud and engineering certifications" },
 ];
 
 /** Shown when there is no portrait: a small animated deploy pipeline. */
@@ -113,7 +113,7 @@ export default function Hero() {
       <div className="max-w-[1280px] mx-auto w-full flex-1 grid lg:grid-cols-[1.25fr_1fr] gap-10 items-center">
         <div>
           <div className="eyebrow rise" style={{ animationDelay: "60ms" }}>
-            Software engineer · Cloud / DevOps · AI systems
+            AI Software Engineer · Cloud and DevOps
           </div>
           <p
             className="display mt-6 rise"
@@ -169,10 +169,10 @@ export default function Hero() {
         style={{ animationDelay: "400ms" }}
       >
         <p className="max-w-lg text-lg leading-relaxed" style={{ color: "var(--ink-2)" }}>
-          AI Software Engineer at <strong>Ipser Labs</strong>. MS in Information
-          Systems from Northeastern, with earlier work at Infosys, Globus Medical
-          and L&amp;T — building cloud-native platforms, data pipelines and LLM
-          systems end to end.
+          I&apos;m an AI Software Engineer at <strong>Ipser Labs</strong>. Before
+          that I spent over two years at Infosys, did cloud and DevOps work at
+          Globus Medical, and earned my master&apos;s at Northeastern. I like
+          taking an idea all the way to something people can actually use.
         </p>
         <div className="flex flex-wrap gap-3">
           <a href="#work" className="btn btn--primary">

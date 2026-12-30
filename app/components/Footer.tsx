@@ -23,7 +23,7 @@ export default function Footer() {
               <span className="display" style={{ fontSize: "1.8rem" }}>Likhith Yogesh</span>
             </div>
             <p className="mt-4 max-w-xs" style={{ color: "var(--ink-2)" }}>
-              AI Software Engineer at Ipser Labs — cloud, DevOps and AI systems.
+              AI Software Engineer at Ipser Labs. I build AI products, cloud setups and data pipelines.
             </p>
           </div>
           <div>

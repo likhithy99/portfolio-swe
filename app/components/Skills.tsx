@@ -25,7 +25,7 @@ const skillGroups = [
       "Prometheus",
       "Grafana",
       "Monitoring & Alerting",
-      "On-call / Incident Response",
+      "On call and incident response",
     ],
   },
   {
@@ -43,7 +43,7 @@ const skillGroups = [
     prefix: "ml",
     skills: [
       "Machine Learning",
-      "scikit-learn",
+      "sklearn",
       "XGBoost / LightGBM",
       "Model Evaluation & Calibration",
       "SHAP / Explainable AI",
@@ -59,7 +59,7 @@ const skillGroups = [
       "Deep Learning",
       "Transformers (DistilBERT)",
       "LLM Pretraining (from scratch)",
-      "Fine-tuning (LoRA, DPO)",
+      "Fine tuning (LoRA, DPO)",
       "RAG & Hybrid Retrieval",
       "LLM Inference & Serving",
       "PyTorch",
@@ -83,7 +83,7 @@ export default function Skills() {
         <SectionHead
           num="04"
           label="Skills"
-          intro="The tools I reach for, grouped by the layer of the stack they live in."
+          intro="The tools I use most, grouped by what they're for."
         >
           The <em>toolkit</em>
         </SectionHead>
