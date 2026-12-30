@@ -1,23 +1,25 @@
-import Nav from "./components/Nav";
-import Hero from "./components/Hero";
-import Projects from "./components/Projects";
-import About from "./components/About";
-import Experience from "./components/Experience";
-import Skills from "./components/Skills";
-import Contact from "./components/Contact";
+import Navbar from "./components/Navbar";
+import HeroSection from "./components/HeroSection";
+import AboutSection from "./components/AboutSection";
+import ExperienceSection from "./components/ExperienceSection";
+import ServicesSection from "./components/ServicesSection";
+import ProjectsSection from "./components/ProjectsSection";
+import SkillsSection from "./components/SkillsSection";
+import TestimonialsSection from "./components/TestimonialsSection";
 import Footer from "./components/Footer";
 
 export default function Home() {
   return (
     <>
-      <Nav />
+      <Navbar />
       <main>
-        <Hero />
-        <Projects />
-        <About />
-        <Experience />
-        <Skills />
-        <Contact />
+        <HeroSection />
+        <AboutSection />
+        <ExperienceSection />
+        <ServicesSection />
+        <ProjectsSection />
+        <SkillsSection />
+        <TestimonialsSection />
       </main>
       <Footer />
     </>

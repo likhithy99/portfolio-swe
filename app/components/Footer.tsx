@@ -1,58 +1,77 @@
-import { Monogram } from "./Nav";
-import { certifications } from "./Skills";
-import { EMAIL, GITHUB, LINKEDIN, RESUME_URL } from "../data/site";
+"use client";
 
-const explore = [
-  { label: "Selected work", href: "#work" },
+import { useState } from "react";
+import { getPortfolio } from "../data/portfolio";
+import SocialLinks from "./SocialLinks";
+
+const nav = [
+  { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-  const col = "mono text-[11px] tracking-widest uppercase mb-4";
+  const { profile } = getPortfolio();
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.social.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profile.social.email}`;
+    }
+  };
+
   return (
-    <footer className="px-6 pt-10 pb-12">
-      <div className="max-w-[1280px] mx-auto">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr] gap-10 py-10" style={{ borderTop: "1px solid var(--line)" }}>
+    <footer id="contact" className="px-6 pt-28 pb-10 relative overflow-hidden" style={{ borderTop: "1px solid var(--border)" }}>
+      <div aria-hidden className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full pointer-events-none" style={{ background: "radial-gradient(closest-side, rgba(236,72,153,0.18), transparent)" }} />
+      <div className="relative max-w-[1400px] mx-auto">
+        <p className="eyebrow" data-reveal>06 · Contact</p>
+        <h2 className="chrome font-semibold uppercase mt-4" style={{ fontSize: "clamp(3.2rem, 11vw, 10rem)", lineHeight: 0.88 }} data-reveal>
+          Let&apos;s talk
+        </h2>
+        <p className="mt-6 max-w-xl text-lg" style={{ color: "var(--text-2)" }} data-reveal>
+          Whether it&apos;s a job, a project idea or just an interesting problem, I&apos;d love to hear about it.
+        </p>
+
+        <div className="mt-16 grid md:grid-cols-3 gap-12">
           <div>
-            <div className="flex items-center gap-3">
-              <Monogram size={40} />
-              <span className="display" style={{ fontSize: "1.8rem" }}>Likhith Yogesh</span>
-            </div>
-            <p className="mt-4 max-w-xs" style={{ color: "var(--ink-2)" }}>
-              AI Software Engineer at Ipser Labs. I build AI products, cloud setups and data pipelines.
-            </p>
+            <p className="chrome text-3xl font-semibold uppercase">{profile.name}</p>
+            <p className="mt-3" style={{ color: "var(--text-2)" }}>{profile.specialization}</p>
+            <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>{profile.location}</p>
           </div>
           <div>
-            <div className={col} style={{ color: "var(--muted)" }}>Explore</div>
-            <ul className="space-y-2 list-none p-0 m-0">
-              {explore.map((e) => (
-                <li key={e.href}><a href={e.href} className="nav-link">{e.label}</a></li>
+            <p className="eyebrow mb-5">Navigate</p>
+            <ul className="list-none p-0 m-0 space-y-3">
+              {nav.map((n) => (
+                <li key={n.href}><a href={n.href} className="nav-link">{n.label}</a></li>
               ))}
             </ul>
           </div>
           <div>
-            <div className={col} style={{ color: "var(--muted)" }}>Contact</div>
-            <ul className="space-y-2 list-none p-0 m-0">
-              <li><a className="nav-link" href={`mailto:${EMAIL}`}>Email</a></li>
-              <li><a className="nav-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a className="nav-link" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              <li><a className="nav-link" href={RESUME_URL} target="_blank" rel="noopener noreferrer">Résumé</a></li>
-            </ul>
-          </div>
-          <div>
-            <div className={col} style={{ color: "var(--muted)" }}>Certifications</div>
-            <ul className="space-y-2 list-none p-0 m-0 text-[0.92rem]" style={{ color: "var(--ink-2)" }}>
-              {certifications.map((c) => <li key={c}>{c}</li>)}
-            </ul>
+            <p className="eyebrow mb-5">Reach out</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <a href={`mailto:${profile.social.email}`} className="text-lg hover:text-white" style={{ color: "var(--text)" }}>
+                {profile.social.email}
+              </a>
+              <button onClick={copy} className="pill" aria-live="polite">{copied ? "Copied ✓" : "Copy"}</button>
+            </div>
+            {profile.social.phone && (
+              <a href={`tel:${profile.social.phone.replace(/\s/g, "")}`} className="block mt-2" style={{ color: "var(--text-2)" }}>
+                {profile.social.phone}
+              </a>
+            )}
+            <SocialLinks className="mt-5" />
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 text-sm" style={{ borderTop: "1px solid var(--line)", color: "var(--muted)" }}>
-          <span>© {year} Likhith Yogesh · Built with Next.js</span>
-          <a href="#top" className="link-arrow">Back to top ↑</a>
+
+        <div className="divider mt-16" />
+        <div className="flex flex-wrap justify-between gap-4 pt-6 text-sm" style={{ color: "var(--muted)" }}>
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span>Designed and built by {profile.shortName} with Next.js</span>
         </div>
       </div>
     </footer>

@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Likhith Yogesh · Portfolio
 
-## Getting Started
+My personal portfolio, built with Next.js, React, TypeScript and Tailwind CSS.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run start    # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every piece of text on the site lives in one file: `app/data/portfolio.json`.
+Components read it through `getPortfolio()` in `app/data/portfolio.ts`, so you
+never need to touch a component to change what the site says.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| To change | Edit in `portfolio.json` |
+|---|---|
+| Name, role, tagline, bio, links | `profile` |
+| A job | `experience` (first three highlights show, the rest sit behind "Show all") |
+| The "What I can build for you" rows | `services` |
+| A project | `projects` (set `"highlight": true` to pin it to the top) |
+| Skills and certifications | `skills.categories`, `certifications` |
+| Testimonials | `testimonials` (the section stays hidden while this is empty) |
 
-## Learn More
+Any social link left as `""` is hidden automatically, and so is a project's
+Live project button when `liveUrl` is empty.
 
-To learn more about Next.js, take a look at the following resources:
+### Project images
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Images live in `public/projects/`. Each project lists them under `images`,
+with a caption and a `fit`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* `"cover"` for screenshots, which fill the frame
+* `"contain"` for charts and diagrams, which are shown whole
 
-## Deploy on Vercel
+The first image is the one on the project card; the story panel shows them all.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  data/portfolio.json     all site content
+  data/portfolio.ts       types and getPortfolio()
+  components/             one file per section
+  globals.css             colours, type and shared styles
+public/
+  avatar.webp             hero portrait
+  projects/               project screenshots, charts and diagrams
+```
