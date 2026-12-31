@@ -35,7 +35,7 @@ const config: PortfolioConfig = {
     secondaryCta: { label: 'View resume', href: RESUME },
     quickFacts: [
       { value: '4+ yrs', label: 'building software at real companies' },
-      { value: '1st', label: 'of about 120 at the Boston AI Hackathon' },
+      { value: '101M', label: 'parameter model I trained from scratch' },
     ],
   },
 
