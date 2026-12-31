@@ -97,7 +97,7 @@ export function Work() {
         ref={rail}
         role="tablist"
         aria-label="Projects"
-        className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:-mx-0 md:px-0"
+        className="glass-row no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 pt-1 md:-mx-0 md:px-0"
       >
         {projects.map((proj, i) => {
           const on = i === active;
@@ -114,15 +114,13 @@ export function Work() {
               tabIndex={on ? 0 : -1}
               onClick={() => select(i)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`relative w-[240px] shrink-0 snap-start overflow-hidden rounded-2xl border p-5 text-left transition-colors duration-300 ${
-                on ? 'border-ink bg-ink text-paper' : 'border-line bg-card hover:border-ink'
-              }`}
+              className="glass-card relative w-[240px] shrink-0 snap-start overflow-hidden rounded-2xl p-5 text-left"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className={`font-mono text-[11px] ${on ? 'text-paper/60' : 'text-muted'}`}>{String(i + 1).padStart(2, '0')}</span>
+                <span className={`font-mono text-[11px] text-muted`}>{String(i + 1).padStart(2, '0')}</span>
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${
-                    on ? 'border-paper/25 text-paper/80' : 'border-line text-muted'
+                    'border-line text-muted'
                   }`}
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -130,7 +128,7 @@ export function Work() {
                 </span>
               </div>
               <div className="mt-6 truncate text-lg font-bold tracking-tight">{proj.title}</div>
-              <div className={`serif-accent mt-0.5 truncate text-[15px] ${on ? 'text-paper/75' : 'text-muted'}`}>{proj.tagline}</div>
+              <div className={`serif-accent mt-0.5 truncate text-[15px] text-muted`}>{proj.tagline}</div>
               {on && <motion.span layoutId="proj-bar" className="absolute inset-x-0 bottom-0 h-1 bg-accent" />}
             </button>
           );

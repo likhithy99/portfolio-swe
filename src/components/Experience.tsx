@@ -74,7 +74,7 @@ export function Experience() {
         <div
           role="tablist"
           aria-label="Work experience"
-          className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:overflow-visible md:px-0"
+          className="glass-row no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 pt-1 md:mx-0 md:grid md:overflow-visible md:px-0"
           style={{ gridTemplateColumns: `repeat(${jobs.length}, minmax(0, 1fr))` }}
         >
           {jobs.map((j, i) => {
@@ -92,16 +92,14 @@ export function Experience() {
                 tabIndex={on ? 0 : -1}
                 onClick={() => setActive(i)}
                 onKeyDown={(e) => onKey(e, i)}
-                className={`relative min-w-[72%] shrink-0 snap-start overflow-hidden rounded-2xl border p-5 text-left transition-colors duration-300 sm:min-w-[45%] md:min-w-0 ${
-                  on ? 'border-ink bg-ink text-paper' : 'border-line bg-card hover:border-ink'
-                }`}
+                className="glass-card relative min-w-[72%] shrink-0 snap-start overflow-hidden rounded-2xl p-5 text-left sm:min-w-[45%] md:min-w-0"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className={`font-mono text-[11px] ${on ? 'text-paper/60' : 'text-muted'}`}>{String(i + 1).padStart(2, '0')}</span>
+                  <span className={`font-mono text-[11px] text-muted`}>{String(i + 1).padStart(2, '0')}</span>
                   {isCurrent(j.end) && (
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${
-                        on ? 'border-paper/25 text-paper/80' : 'border-line text-muted'
+                        'border-line text-muted'
                       }`}
                     >
                       <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -110,8 +108,8 @@ export function Experience() {
                   )}
                 </div>
                 <div className="mt-6 text-xl font-bold tracking-tight">{j.company}</div>
-                <div className={`mt-0.5 text-sm ${on ? 'text-paper/75' : 'text-muted'}`}>{j.role}</div>
-                <div className={`mt-4 font-mono text-[11px] uppercase tracking-[0.1em] [font-variant-numeric:tabular-nums] ${on ? 'text-paper/60' : 'text-muted'}`}>
+                <div className={`mt-0.5 text-sm text-muted`}>{j.role}</div>
+                <div className={`mt-4 font-mono text-[11px] uppercase tracking-[0.1em] [font-variant-numeric:tabular-nums] text-muted`}>
                   {j.start} to {j.end}
                 </div>
                 {on && <motion.span layoutId="job-bar" className="absolute inset-x-0 bottom-0 h-1 bg-accent" />}

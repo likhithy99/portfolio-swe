@@ -72,19 +72,33 @@ export function Skills() {
         </Reveal>
       </div>
 
-      {/* Filter tabs */}
-      <div className="no-scrollbar -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
-        {[{ id: 'all', label: 'All' }, ...skills.groups].map((g) => (
-          <button
-            key={g.id}
-            onClick={() => setFilter(g.id)}
-            className={`shrink-0 rounded-full border px-4 py-2 text-[13px] font-medium transition-colors ${
-              filter === g.id ? 'border-ink bg-ink text-paper' : 'border-line bg-card text-muted hover:text-ink'
-            }`}
-          >
-            {g.label}
-          </button>
-        ))}
+      {/* Filter tabs: a glass bar with a sliding glass thumb */}
+      <div className="glass-row no-scrollbar -mx-4 mt-10 overflow-x-auto px-4 py-2 md:mx-0 md:px-0">
+        <div className="glass-bar" role="tablist" aria-label="Skill groups">
+          {[{ id: 'all', label: 'All' }, ...skills.groups].map((g) => {
+            const on = filter === g.id;
+            return (
+              <button
+                key={g.id}
+                role="tab"
+                aria-selected={on}
+                onClick={() => setFilter(g.id)}
+                className={`relative shrink-0 rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
+                  on ? 'text-ink' : 'text-muted hover:text-ink'
+                }`}
+              >
+                {on && (
+                  <motion.span
+                    layoutId="skill-thumb"
+                    className="glass-bar__thumb"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="relative">{g.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* What the selected group means, in one sentence */}
