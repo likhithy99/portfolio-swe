@@ -137,7 +137,9 @@ export function Work() {
       <p className="mt-2 font-mono text-[11px] text-muted md:hidden">Swipe for more · {active + 1} of {projects.length}</p>
 
       {/* The chosen project's story */}
-      <div id="proj-panel" role="tabpanel" aria-labelledby={`proj-tab-${active}`} className="mt-6 overflow-hidden rounded-3xl border border-line bg-card">
+      <div className="glow-wrap mt-6">
+        <div key={active} className="glow-wrap__aura" aria-hidden />
+        <div id="proj-panel" role="tabpanel" aria-labelledby={`proj-tab-${active}`} className="glow-panel overflow-hidden rounded-3xl">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={active}
@@ -225,6 +227,7 @@ export function Work() {
             )}
           </motion.div>
         </AnimatePresence>
+      </div>
       </div>
     </section>
   );

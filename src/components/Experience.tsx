@@ -109,7 +109,9 @@ export function Experience() {
         </div>
       </Reveal>
 
-      <div id="job-panel" role="tabpanel" aria-labelledby={`job-tab-${active}`} className="mt-6 overflow-hidden rounded-3xl border border-line bg-card">
+      <div className="glow-wrap mt-6">
+        <div key={active} className="glow-wrap__aura" aria-hidden />
+        <div id="job-panel" role="tabpanel" aria-labelledby={`job-tab-${active}`} className="glow-panel overflow-hidden rounded-3xl">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={active}
@@ -147,6 +149,7 @@ export function Experience() {
             </ul>
           </motion.div>
         </AnimatePresence>
+      </div>
       </div>
 
       {exp.earlier && exp.earlier.length > 0 && (
