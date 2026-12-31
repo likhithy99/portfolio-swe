@@ -14,24 +14,29 @@ export default function BeyondWorkSection() {
         {b.leadership.length > 0 && (
           <div className="mt-14">
             <p className="eyebrow mb-5" data-reveal>Leadership and community</p>
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {b.leadership.map((l) => (
-                <article key={l.title + l.org} className="card p-7" data-reveal>
+                <article key={l.title + l.org} className={`card p-7 ${l.highlight ? "gradient-border" : ""}`} data-reveal>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
+                      {l.highlight && <p className="eyebrow accent-text mb-1">Award</p>}
                       <h3 className="text-xl font-medium">{l.title}</h3>
-                      <p style={{ color: "var(--text-2)" }}>{l.org}</p>
+                      {l.org && <p style={{ color: "var(--text-2)" }}>{l.org}</p>}
                     </div>
                     {l.period && <span className="pill pill--mono">{l.period}</span>}
                   </div>
-                  <ul className="mt-5 space-y-3 list-none p-0">
-                    {l.points.map((pt) => (
-                      <li key={pt} className="flex gap-3" style={{ color: "var(--text-2)" }}>
-                        <span className="mt-[0.7rem] w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--accent)" }} />
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
+                  {l.points.length === 1 ? (
+                    <p className="mt-5" style={{ color: "var(--text-2)" }}>{l.points[0]}</p>
+                  ) : (
+                    <ul className="mt-5 space-y-3 list-none p-0">
+                      {l.points.map((pt) => (
+                        <li key={pt} className="flex gap-3" style={{ color: "var(--text-2)" }}>
+                          <span className="mt-[0.7rem] w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--accent)" }} />
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </article>
               ))}
             </div>

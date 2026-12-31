@@ -41,7 +41,7 @@ export type Experience = {
 /** Leadership, community work and hobbies. The section hides itself while empty. */
 export type BeyondWork = {
   intro: string;
-  leadership: { title: string; org: string; period: string; points: string[] }[];
+  leadership: { title: string; org: string; period: string; highlight?: boolean; points: string[] }[];
   hobbies: { title: string; text: string }[];
 };
 

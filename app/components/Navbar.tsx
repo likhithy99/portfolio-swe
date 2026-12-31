@@ -9,6 +9,7 @@ const items = [
   { label: "Experience", id: "experience" },
   { label: "Projects", id: "projects" },
   { label: "Skills", id: "skills" },
+  { label: "Beyond", id: "beyond" },
   { label: "Contact", id: "contact" },
 ];
 

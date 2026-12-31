@@ -10,6 +10,7 @@ const nav = [
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
+  { label: "Beyond work", href: "#beyond" },
 ];
 
 export default function Footer() {

@@ -243,9 +243,81 @@
     "Microsoft Technical Associate"
   ],
   "beyondWork": {
-    "intro": "",
-    "leadership": [],
-    "hobbies": []
+    "intro": "Outside work, a lot of my time goes into teaching. I love helping people get unstuck, and honestly, explaining something to someone else is how I learn best too.",
+    "leadership": [
+      {
+        "title": "Teaching high schoolers to code",
+        "org": "Code for Good, volunteer instructor",
+        "period": "2 years",
+        "highlight": false,
+        "points": [
+          "I helped high school students write their first programs and make sense of real data. Seeing someone's first program actually run never gets old."
+        ]
+      },
+      {
+        "title": "Tutoring maths and computer science",
+        "org": "Tutor",
+        "period": "3 years",
+        "highlight": false,
+        "points": [
+          "I've tutored about 25 students. Honestly, most of the job was helping them stop being scared of the subject."
+        ]
+      },
+      {
+        "title": "Mentoring first years",
+        "org": "Mentor",
+        "period": "2 years",
+        "highlight": false,
+        "points": [
+          "I looked out for about 8 first year students: planning their courses, fixing the bug they'd been staring at for hours, and figuring out what to try next."
+        ]
+      },
+      {
+        "title": "Running the Robotics and AI Society",
+        "org": "Vice President",
+        "period": "",
+        "highlight": false,
+        "points": [
+          "Most of the job was getting people excited and keeping projects moving."
+        ]
+      },
+      {
+        "title": "Speaking up for my classmates",
+        "org": "Graduate Student Council representative",
+        "period": "",
+        "highlight": false,
+        "points": [
+          "I represented my classmates on the council and got a real look at how decisions actually get made."
+        ]
+      },
+      {
+        "title": "Winning the Phoenix AI Hackathon",
+        "org": "1st place out of about 120 people",
+        "period": "2024",
+        "highlight": true,
+        "points": [
+          "My team built an AI study assistant that turns lecture notes into personalised quizzes. It felt like the perfect mix of teaching and AI."
+        ]
+      }
+    ],
+    "hobbies": [
+      {
+        "title": "Football",
+        "text": "Most weekends you'll find me playing midfield in five a side."
+      },
+      {
+        "title": "Fitness",
+        "text": "I lift three times a week and fit in a 10K run every other weekend."
+      },
+      {
+        "title": "Travel",
+        "text": "I love exploring new places. Japan is my favourite trip so far."
+      },
+      {
+        "title": "Anime",
+        "text": "Big anime fan. Steins;Gate is my all time favourite."
+      }
+    ]
   },
   "projectGroups": [
     {
