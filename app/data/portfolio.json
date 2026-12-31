@@ -257,6 +257,29 @@
     "Google Cloud Professional Cloud Architect",
     "Microsoft Technical Associate"
   ],
+  "projectGroups": [
+    {
+      "id": "ai",
+      "title": "AI and Machine Learning",
+      "short": "AI and ML",
+      "blurb": "Products built on language models and machine learning, from a model I trained myself to dashboards that explain their predictions.",
+      "mobile": "AI and ML"
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud and DevOps",
+      "short": "Cloud and DevOps",
+      "blurb": "Getting software onto servers automatically, keeping it healthy there, and seeing what it's doing.",
+      "mobile": "Cloud"
+    },
+    {
+      "id": "data",
+      "title": "Backend and Data",
+      "short": "Backend and Data",
+      "blurb": "Fast services and pipelines that move data reliably, live or on a schedule.",
+      "mobile": "Data"
+    }
+  ],
   "projects": [
     {
       "id": "01",
@@ -308,7 +331,62 @@
           "caption": "How the platform fits together",
           "fit": "contain"
         }
-      ]
+      ],
+      "group": "ai"
+    },
+    {
+      "id": "11",
+      "title": "TalentPulse",
+      "kicker": "A live analytics app",
+      "layer": "Data Science / ML",
+      "hook": "It predicts who might leave a company, explains why in plain words, and lets HR test what a raise or promotion would change.",
+      "highlights": [
+        "1,470 employees",
+        "Live app"
+      ],
+      "story": "Losing good people is expensive, and HR often finds out too late. I built TalentPulse with a teammate so a risk score comes with reasons and options, not just a number. It uses IBM's public HR data on 1,470 employees, and it's live on Streamlit.",
+      "built": [
+        "I trained an XGBoost model and tuned it so a 60% risk really means about 60%.",
+        "I used SHAP to explain each person's score in plain words, like \"works overtime\" or \"no recent promotion\".",
+        "I built a what if simulator. Giving one employee a raise, for example, drops their risk from 64% to 49%.",
+        "I ranked people by risk and by what losing them would cost, so HR knows where to start."
+      ],
+      "tags": [
+        "Python",
+        "XGBoost",
+        "SHAP",
+        "Streamlit",
+        "Plotly",
+        "pandas"
+      ],
+      "github": "https://github.com/likhithy99/talent-pulse",
+      "status": "completed",
+      "liveUrl": "https://talent-pulse-01.streamlit.app",
+      "role": "Built with a teammate",
+      "highlight": true,
+      "images": [
+        {
+          "src": "/projects/talentpulse-overview.webp",
+          "caption": "The live dashboard: risk across 1,470 employees",
+          "fit": "cover"
+        },
+        {
+          "src": "/projects/talentpulse-whatif.webp",
+          "caption": "What if simulator",
+          "fit": "cover"
+        },
+        {
+          "src": "/projects/talentpulse-drilldown.webp",
+          "caption": "Why one employee is flagged",
+          "fit": "cover"
+        },
+        {
+          "src": "/projects/talentpulse-shap.webp",
+          "caption": "What drives attrition across the company",
+          "fit": "contain"
+        }
+      ],
+      "group": "ai"
     },
     {
       "id": "02",
@@ -356,51 +434,97 @@
           "caption": "Same chat in the Synthwave theme",
           "fit": "cover"
         }
-      ]
+      ],
+      "group": "ai"
     },
     {
-      "id": "03",
-      "title": "Server Monitoring with Prometheus and Grafana",
-      "kicker": "A monitoring setup",
-      "layer": "Observability",
-      "hook": "You should hear about a problem from a dashboard, not from an unhappy user. One command starts this whole setup.",
+      "id": "07",
+      "title": "Private Document Q&A",
+      "kicker": "Private document answers",
+      "layer": "AI / MLOps",
+      "hook": "Ask questions about your documents and get answers with sources, from an AI that runs entirely on your own machine.",
       "highlights": [
-        "4 alert rules",
-        "One command"
+        "Runs offline",
+        "Shows sources"
       ],
-      "story": "I built this to learn how teams keep an eye on their systems. It watches a server and a small web app, draws live dashboards, and sends an alert when something goes wrong. Everything starts with a single command, so anyone can try it.",
+      "story": "AI models sometimes make things up. I built this so answers come only from your own documents, with the sources shown next to them. The model runs on my own machine through Ollama, so nothing leaves it and there is no cost per question. The core works today, and I'm now getting it ready to run on Kubernetes.",
       "built": [
-        "I set Prometheus to collect CPU, memory, disk, traffic and response times every 15 seconds.",
-        "I built live Grafana dashboards and saved them as code, so they come back the same every time.",
-        "I wrote four alerts (high CPU, high memory, server down, too many errors) that wait a moment before firing, so a short spike doesn't wake anyone up.",
-        "I added a stress test that sets off the alerts on purpose, so you can watch the whole thing work."
+        "I cut documents into small overlapping pieces and stored each one by its meaning in ChromaDB.",
+        "I made each question pull up the closest pieces and pass them to a local Llama 3.2 model to write the answer.",
+        "I return the source pieces with every answer, so you can check where it came from."
       ],
       "tags": [
-        "Prometheus",
-        "Grafana",
-        "Alertmanager",
-        "Docker",
-        "Docker Compose",
-        "PromQL",
-        "Node.js"
+        "RAG",
+        "LLM",
+        "FastAPI",
+        "ChromaDB",
+        "Sentence Transformers",
+        "Ollama",
+        "Python"
       ],
-      "github": "https://github.com/likhithy99/monitoring-prometheus-grafana",
+      "github": "https://github.com/likhithy99/rag-llm-platform",
+      "status": "in-progress",
+      "liveUrl": "",
+      "role": "Solo project",
+      "highlight": false,
+      "images": [
+        {
+          "src": "/projects/rag.webp",
+          "caption": "How a question becomes an answer with sources",
+          "fit": "contain"
+        }
+      ],
+      "group": "ai"
+    },
+    {
+      "id": "12",
+      "title": "Customer Review Classifier",
+      "kicker": "Big model or small model?",
+      "layer": "Data Science / NLP",
+      "hook": "Is a big AI model really worth it? I measured it. The small model was almost as accurate and 20 times faster.",
+      "highlights": [
+        "20x faster",
+        "55 tests"
+      ],
+      "story": "It's tempting to use the biggest model for everything, so I measured whether that pays off. This project sorts customer reviews by mood and product type with two models: a simple, fast one and a fine tuned DistilBERT. The bigger model only scored 0.899 against 0.889, while being about 20 times slower and 79 times larger. It did win every disagreement, mostly sarcasm and phrases like \"not bad at all\". My take: use the small one unless that last bit of accuracy really matters.",
+      "built": [
+        "I tested both models on exactly the same reviews, so the comparison is fair.",
+        "I looked at the actual mistakes, and measured how often sarcasm and negation caused them.",
+        "I served the model through a small FastAPI service with health checks and monitoring.",
+        "I turned predictions into business findings, like which product types have the most unhappy customers, with statistical checks so noise isn't mistaken for a trend."
+      ],
+      "tags": [
+        "Python",
+        "NLP",
+        "DistilBERT",
+        "sklearn",
+        "LightGBM",
+        "FastAPI",
+        "SQL"
+      ],
+      "github": "https://github.com/likhithy99/nlp-review-insights",
       "status": "completed",
       "liveUrl": "",
       "role": "Solo project",
       "highlight": false,
       "images": [
         {
-          "src": "/monitoring-dashboard.png",
-          "caption": "Live Grafana dashboard",
-          "fit": "cover"
+          "src": "/projects/reviews-by-category.webp",
+          "caption": "Mood of reviews in each product category",
+          "fit": "contain"
         },
         {
-          "src": "/monitoring-targets.png",
-          "caption": "Everything Prometheus is watching",
-          "fit": "cover"
+          "src": "/projects/reviews-negative-drivers.webp",
+          "caption": "Where the unhappy customers are",
+          "fit": "contain"
+        },
+        {
+          "src": "/projects/reviews-confusion.webp",
+          "caption": "Where the bigger model gets it right and wrong",
+          "fit": "contain"
         }
-      ]
+      ],
+      "group": "ai"
     },
     {
       "id": "04",
@@ -440,7 +564,8 @@
           "caption": "How code gets from a push to the live server",
           "fit": "contain"
         }
-      ]
+      ],
+      "group": "cloud"
     },
     {
       "id": "05",
@@ -480,7 +605,8 @@
           "caption": "How the app runs on Kubernetes",
           "fit": "contain"
         }
-      ]
+      ],
+      "group": "cloud"
     },
     {
       "id": "06",
@@ -526,45 +652,53 @@
           "caption": "ArgoCD rolling out a new commit by itself",
           "fit": "cover"
         }
-      ]
+      ],
+      "group": "cloud"
     },
     {
-      "id": "07",
-      "title": "Private Document Q&A",
-      "kicker": "Private document answers",
-      "layer": "AI / MLOps",
-      "hook": "Ask questions about your documents and get answers with sources, from an AI that runs entirely on your own machine.",
+      "id": "03",
+      "title": "Server Monitoring with Prometheus and Grafana",
+      "kicker": "A monitoring setup",
+      "layer": "Observability",
+      "hook": "You should hear about a problem from a dashboard, not from an unhappy user. One command starts this whole setup.",
       "highlights": [
-        "Runs offline",
-        "Shows sources"
+        "4 alert rules",
+        "One command"
       ],
-      "story": "AI models sometimes make things up. I built this so answers come only from your own documents, with the sources shown next to them. The model runs on my own machine through Ollama, so nothing leaves it and there is no cost per question. The core works today, and I'm now getting it ready to run on Kubernetes.",
+      "story": "I built this to learn how teams keep an eye on their systems. It watches a server and a small web app, draws live dashboards, and sends an alert when something goes wrong. Everything starts with a single command, so anyone can try it.",
       "built": [
-        "I cut documents into small overlapping pieces and stored each one by its meaning in ChromaDB.",
-        "I made each question pull up the closest pieces and pass them to a local Llama 3.2 model to write the answer.",
-        "I return the source pieces with every answer, so you can check where it came from."
+        "I set Prometheus to collect CPU, memory, disk, traffic and response times every 15 seconds.",
+        "I built live Grafana dashboards and saved them as code, so they come back the same every time.",
+        "I wrote four alerts (high CPU, high memory, server down, too many errors) that wait a moment before firing, so a short spike doesn't wake anyone up.",
+        "I added a stress test that sets off the alerts on purpose, so you can watch the whole thing work."
       ],
       "tags": [
-        "RAG",
-        "LLM",
-        "FastAPI",
-        "ChromaDB",
-        "Sentence Transformers",
-        "Ollama",
-        "Python"
+        "Prometheus",
+        "Grafana",
+        "Alertmanager",
+        "Docker",
+        "Docker Compose",
+        "PromQL",
+        "Node.js"
       ],
-      "github": "https://github.com/likhithy99/rag-llm-platform",
-      "status": "in-progress",
+      "github": "https://github.com/likhithy99/monitoring-prometheus-grafana",
+      "status": "completed",
       "liveUrl": "",
       "role": "Solo project",
       "highlight": false,
       "images": [
         {
-          "src": "/projects/rag.webp",
-          "caption": "How a question becomes an answer with sources",
-          "fit": "contain"
+          "src": "/monitoring-dashboard.png",
+          "caption": "Live Grafana dashboard",
+          "fit": "cover"
+        },
+        {
+          "src": "/monitoring-targets.png",
+          "caption": "Everything Prometheus is watching",
+          "fit": "cover"
         }
-      ]
+      ],
+      "group": "cloud"
     },
     {
       "id": "08",
@@ -620,7 +754,8 @@
           "caption": "GateKeeper in front of three servers, with load test results",
           "fit": "contain"
         }
-      ]
+      ],
+      "group": "data"
     },
     {
       "id": "09",
@@ -656,7 +791,8 @@
           "caption": "How orders flow through the pipeline",
           "fit": "contain"
         }
-      ]
+      ],
+      "group": "data"
     },
     {
       "id": "10",
@@ -694,109 +830,8 @@
           "caption": "The five steps that run on every schedule",
           "fit": "contain"
         }
-      ]
-    },
-    {
-      "id": "11",
-      "title": "TalentPulse",
-      "kicker": "A live analytics app",
-      "layer": "Data Science / ML",
-      "hook": "It predicts who might leave a company, explains why in plain words, and lets HR test what a raise or promotion would change.",
-      "highlights": [
-        "1,470 employees",
-        "Live app"
       ],
-      "story": "Losing good people is expensive, and HR often finds out too late. I built TalentPulse with a teammate so a risk score comes with reasons and options, not just a number. It uses IBM's public HR data on 1,470 employees, and it's live on Streamlit.",
-      "built": [
-        "I trained an XGBoost model and tuned it so a 60% risk really means about 60%.",
-        "I used SHAP to explain each person's score in plain words, like \"works overtime\" or \"no recent promotion\".",
-        "I built a what if simulator. Giving one employee a raise, for example, drops their risk from 64% to 49%.",
-        "I ranked people by risk and by what losing them would cost, so HR knows where to start."
-      ],
-      "tags": [
-        "Python",
-        "XGBoost",
-        "SHAP",
-        "Streamlit",
-        "Plotly",
-        "pandas"
-      ],
-      "github": "https://github.com/likhithy99/talent-pulse",
-      "status": "completed",
-      "liveUrl": "https://talent-pulse-01.streamlit.app",
-      "role": "Built with a teammate",
-      "highlight": true,
-      "images": [
-        {
-          "src": "/projects/talentpulse-overview.webp",
-          "caption": "The live dashboard: risk across 1,470 employees",
-          "fit": "cover"
-        },
-        {
-          "src": "/projects/talentpulse-whatif.webp",
-          "caption": "What if simulator",
-          "fit": "cover"
-        },
-        {
-          "src": "/projects/talentpulse-drilldown.webp",
-          "caption": "Why one employee is flagged",
-          "fit": "cover"
-        },
-        {
-          "src": "/projects/talentpulse-shap.webp",
-          "caption": "What drives attrition across the company",
-          "fit": "contain"
-        }
-      ]
-    },
-    {
-      "id": "12",
-      "title": "Customer Review Classifier",
-      "kicker": "Big model or small model?",
-      "layer": "Data Science / NLP",
-      "hook": "Is a big AI model really worth it? I measured it. The small model was almost as accurate and 20 times faster.",
-      "highlights": [
-        "20x faster",
-        "55 tests"
-      ],
-      "story": "It's tempting to use the biggest model for everything, so I measured whether that pays off. This project sorts customer reviews by mood and product type with two models: a simple, fast one and a fine tuned DistilBERT. The bigger model only scored 0.899 against 0.889, while being about 20 times slower and 79 times larger. It did win every disagreement, mostly sarcasm and phrases like \"not bad at all\". My take: use the small one unless that last bit of accuracy really matters.",
-      "built": [
-        "I tested both models on exactly the same reviews, so the comparison is fair.",
-        "I looked at the actual mistakes, and measured how often sarcasm and negation caused them.",
-        "I served the model through a small FastAPI service with health checks and monitoring.",
-        "I turned predictions into business findings, like which product types have the most unhappy customers, with statistical checks so noise isn't mistaken for a trend."
-      ],
-      "tags": [
-        "Python",
-        "NLP",
-        "DistilBERT",
-        "sklearn",
-        "LightGBM",
-        "FastAPI",
-        "SQL"
-      ],
-      "github": "https://github.com/likhithy99/nlp-review-insights",
-      "status": "completed",
-      "liveUrl": "",
-      "role": "Solo project",
-      "highlight": false,
-      "images": [
-        {
-          "src": "/projects/reviews-by-category.webp",
-          "caption": "Mood of reviews in each product category",
-          "fit": "contain"
-        },
-        {
-          "src": "/projects/reviews-negative-drivers.webp",
-          "caption": "Where the unhappy customers are",
-          "fit": "contain"
-        },
-        {
-          "src": "/projects/reviews-confusion.webp",
-          "caption": "Where the bigger model gets it right and wrong",
-          "fit": "contain"
-        }
-      ]
+      "group": "data"
     }
   ],
   "testimonials": []

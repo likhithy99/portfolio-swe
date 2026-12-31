@@ -57,9 +57,12 @@ export type Project = {
   status: "completed" | "in-progress";
   role: string;
   highlight: boolean;
+  group: string;
   images: ProjectImage[];
   chart?: { caption: string; unit: string; bars: { label: string; value: number }[] };
 };
+
+export type ProjectGroup = { id: string; title: string; short: string; mobile: string; blurb: string };
 
 export type Testimonial = { id: string; quote: string; name: string; role: string; avatarColor: string };
 
@@ -70,6 +73,7 @@ export type Portfolio = {
   skills: { categories: { name: string; items: string[] }[] };
   education: { school: string; degree: string; period: string; location: string }[];
   certifications: string[];
+  projectGroups: ProjectGroup[];
   projects: Project[];
   testimonials: Testimonial[];
 };
@@ -80,7 +84,7 @@ export function getPortfolio(): Portfolio {
   return portfolio;
 }
 
-/** Highlighted projects first, then the rest in their original order. */
-export function orderedProjects(): Project[] {
-  return [...portfolio.projects].sort((a, b) => Number(b.highlight) - Number(a.highlight));
+/** Projects in each group, in the order they appear in portfolio.json. */
+export function projectsInGroup(groupId: string): Project[] {
+  return portfolio.projects.filter((p) => p.group === groupId);
 }

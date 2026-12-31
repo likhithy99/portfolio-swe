@@ -37,15 +37,16 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
-      style={{
-        background: scrolled || open ? "rgba(12,12,12,0.82)" : "transparent",
-        backdropFilter: scrolled || open ? "blur(14px)" : "none",
-        borderBottom: `1px solid ${scrolled ? "var(--border)" : "transparent"}`,
-      }}
-    >
-      <nav aria-label="Main" className="max-w-[1400px] mx-auto px-6 h-[72px] flex items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-5 pt-3">
+      <nav
+        aria-label="Main"
+        className={`mx-auto h-[60px] px-5 flex items-center justify-between rounded-full transition-all duration-500 ${scrolled || open ? "glass-strong" : ""}`}
+        style={{
+          maxWidth: scrolled ? 1100 : 1400,
+          transitionTimingFunction: "var(--ease-ios)",
+          border: scrolled || open ? undefined : "1px solid transparent",
+        }}
+      >
         <a href="#home" className="text-lg font-semibold tracking-wide">
           <span className="chrome">{profile.shortName.toUpperCase()}</span>
           <span className="accent-text">.</span>
@@ -64,7 +65,7 @@ export default function Navbar() {
         <a
           href={`mailto:${profile.social.email}`}
           className="hidden md:inline-flex btn btn--accent"
-          style={{ padding: "0.6rem 1.2rem", fontSize: "0.85rem" }}
+          style={{ padding: "0.55rem 1.1rem", fontSize: "0.85rem" }}
         >
           Say hello
         </a>
@@ -82,7 +83,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <ul className="md:hidden list-none m-0 px-6 pb-8 pt-2 flex flex-col gap-5">
+        <ul className="md:hidden glass-strong tile-in list-none m-0 mt-2 mx-auto px-7 py-7 rounded-[28px] flex flex-col gap-5">
           {items.map((i) => (
             <li key={i.id}>
               <a href={`#${i.id}`} onClick={() => setOpen(false)} className="chrome text-4xl font-semibold uppercase">

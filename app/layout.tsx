@@ -33,6 +33,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${kanit.variable} ${mono.variable}`}>
       <body className="min-h-screen">
+        <div className="ambient" aria-hidden>
+          <span />
+          <span />
+          <span />
+        </div>
         <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] btn btn--accent">
           Skip to content
         </a>

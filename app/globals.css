@@ -15,6 +15,7 @@
   --orange: #f97316;
   --accent: linear-gradient(90deg, var(--purple), var(--magenta), var(--orange));
   --chrome: linear-gradient(180deg, #bbccd7 0%, #646973 100%);
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
@@ -79,10 +80,22 @@
   }
   .mono { font-family: var(--font-mono-face), ui-monospace, monospace; }
 
+  /* Frosted glass, in the spirit of iOS materials */
+  .glass,
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(28px) saturate(170%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+  }
+  .card { border-radius: 28px; }
+  .glass-strong {
+    background: linear-gradient(180deg, rgba(40, 40, 44, 0.72), rgba(24, 24, 27, 0.78));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 40px 120px -30px rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
   }
 
   .pill {
@@ -126,7 +139,7 @@
 
   .gradient-border {
     border: 1px solid transparent;
-    background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--accent) border-box;
+    background: linear-gradient(#17171a, #17171a) padding-box, var(--accent) border-box;
   }
 
   .nav-link {
@@ -141,12 +154,49 @@
   .divider { height: 1px; background: var(--border); }
 
   /* Sticky stacked project cards */
-  /* Only stack where a whole card fits on screen, so no card hides another's buttons */
-  @media (min-width: 1024px) and (min-height: 760px) {
-    .stack-card {
-      position: sticky;
-      top: calc(96px + var(--i) * 14px);
-    }
+  /* Ambient colour behind the glass */
+  .ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .ambient span { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.45; will-change: transform; }
+  .ambient span:nth-child(1) { width: 46vw; height: 46vw; left: -12vw; top: 10vh; background: #7c3aed; animation: float-a 30s ease-in-out infinite alternate; }
+  .ambient span:nth-child(2) { width: 38vw; height: 38vw; right: -10vw; top: 45vh; background: #db2777; opacity: 0.32; animation: float-b 36s ease-in-out infinite alternate; }
+  .ambient span:nth-child(3) { width: 30vw; height: 30vw; left: 30vw; bottom: -12vw; background: #ea580c; opacity: 0.22; animation: float-c 40s ease-in-out infinite alternate; }
+  @keyframes float-a { to { transform: translate(14vw, 18vh) scale(1.15); } }
+  @keyframes float-b { to { transform: translate(-16vw, -14vh) scale(0.9); } }
+  @keyframes float-c { to { transform: translate(-10vw, -20vh) scale(1.2); } }
+
+  /* iOS style segmented control */
+  .segmented { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 999px; }
+  .segmented__thumb {
+    position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 6px 18px -6px rgba(0,0,0,0.6);
+    transition: transform 0.5s var(--ease-ios), width 0.5s var(--ease-ios);
+  }
+  .segmented button { position: relative; z-index: 1; padding: 0.65rem 1.05rem; border-radius: 999px; font-size: 0.95rem; font-weight: 500; color: var(--text-2); white-space: nowrap; transition: color 0.3s ease; }
+  .segmented button[aria-selected="true"] { color: #fff; }
+  @media (min-width: 640px) { .segmented button { padding: 0.7rem 1.3rem; } }
+
+  /* Bento tiles */
+  .tile { position: relative; overflow: hidden; border-radius: 28px; text-align: left; transition: transform 0.5s var(--ease-ios), box-shadow 0.5s var(--ease-ios); }
+  .tile:hover { transform: translateY(-4px) scale(1.01); }
+  .tile:active { transform: scale(0.985); transition-duration: 0.15s; }
+  .tile__media { position: absolute; inset: 0; transition: transform 0.9s var(--ease-ios); }
+  .tile:hover .tile__media { transform: scale(1.05); }
+  .tile-in { opacity: 0; animation: tile-in 0.7s var(--ease-ios) forwards; }
+  @keyframes tile-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+  /* Sheet that rises like iOS */
+  .sheet-backdrop { animation: fade-in 0.35s ease forwards; }
+  .sheet-backdrop.is-closing { animation: fade-out 0.3s ease forwards; }
+  .sheet { animation: sheet-up 0.55s var(--ease-ios) forwards; }
+  .sheet.is-closing { animation: sheet-down 0.35s var(--ease-ios) forwards; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes sheet-down { from { transform: none; } to { transform: translateY(100%); } }
+  @media (min-width: 768px) {
+    @keyframes sheet-up { from { opacity: 0; transform: translateY(40px) scale(0.96); } to { opacity: 1; transform: none; } }
+    @keyframes sheet-down { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(30px) scale(0.97); } }
   }
 
   /* Testimonials marquee */
@@ -175,7 +225,9 @@
   .marquee__track { animation: none; }
   .marquee__track > * { scroll-snap-align: start; }
   .rise, [data-reveal] { animation: none; opacity: 1; transform: none; transition: none; }
-  .live-dot { animation: none; }
+  .live-dot, .ambient span { animation: none; }
+  .tile-in, .sheet, .sheet-backdrop { animation: none; opacity: 1; transform: none; }
+  .tile, .tile__media, .segmented__thumb { transition: none; }
   .btn { transition: none; }
 }
 
