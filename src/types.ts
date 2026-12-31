@@ -65,6 +65,8 @@ export type Element = {
   group: string;
   /** Short line shown when someone hovers the tile. */
   note?: string;
+  /** Where this was used, if the page content doesn't already say so (for example from LinkedIn). */
+  usedAt?: string[];
 };
 
 export type SkillsConfig = {

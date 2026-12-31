@@ -37,7 +37,7 @@ function usedIn(el: Element): string[] {
   const projects = config.projects
     .filter((p) => inStack(p.stack) || inText([p.description, p.story ?? '', ...(p.built ?? [])].join(' ')))
     .map((p) => p.title);
-  return [...new Set([...jobs, ...projects])];
+  return [...new Set([...jobs, ...(el.usedAt ?? []), ...projects])];
 }
 const USAGE = Object.fromEntries(numbered.map((e) => [e.symbol, usedIn(e)]));
 
@@ -196,7 +196,7 @@ export function Skills() {
       {/* What the selected group means, in one sentence */}
       <p className="mt-5 min-h-[1.6em] max-w-2xl text-[15px] text-muted" aria-live="polite">
         {filter === 'all'
-          ? 'Seven groups, from the brains to the smoke alarm. Pick one to see what it covers.'
+          ? 'Eight groups, from the brains to the dashboards. Pick one to see what it covers.'
           : skills.groups.find((g) => g.id === filter)?.blurb}
       </p>
 
