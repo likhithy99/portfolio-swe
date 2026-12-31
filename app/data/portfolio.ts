@@ -16,6 +16,7 @@ export type Profile = {
   name: string;
   shortName: string;
   role: string;
+  roles: string[]; // typed one after another in the hero
   company: string;
   tagline: string;
   specialization: string;

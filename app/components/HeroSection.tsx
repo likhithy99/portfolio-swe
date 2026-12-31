@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { getPortfolio } from "../data/portfolio";
 import SocialLinks from "./SocialLinks";
+import TypedRoles from "./TypedRoles";
 
 /**
  * Giant silver name with the avatar breaking through it.
@@ -55,9 +56,7 @@ export default function HeroSection() {
       </div>
 
       <div className="relative max-w-[1400px] w-full mx-auto px-6 flex-1 grid" style={{ gridTemplateRows: "auto auto 1fr auto" }}>
-        <p className="eyebrow text-center rise" style={{ animationDelay: "80ms" }}>
-          {profile.role} at {profile.company} · {profile.location}
-        </p>
+        <span aria-hidden />
 
         <div className="relative text-center mt-4 rise" style={{ animationDelay: "160ms" }}>
           <p className="chrome font-semibold uppercase" style={{ fontSize: "clamp(1.6rem, 4.2vw, 3.6rem)", lineHeight: 1 }}>
@@ -90,7 +89,8 @@ export default function HeroSection() {
         </div>
 
         <div className="relative z-20 flex flex-col items-center text-center gap-6 rise" style={{ animationDelay: "360ms" }}>
-          <p className="max-w-xl text-lg sm:text-xl" style={{ color: "var(--text-2)" }}>
+          <TypedRoles roles={profile.roles} />
+          <p className="max-w-xl text-lg sm:text-xl -mt-2" style={{ color: "var(--text-2)" }}>
             {profile.tagline}
           </p>
           <div className="flex flex-wrap justify-center gap-3">

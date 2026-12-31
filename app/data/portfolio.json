@@ -3,6 +3,10 @@
     "name": "Likhith Yogesh",
     "shortName": "Likhith",
     "role": "AI Software Engineer",
+    "roles": [
+      "AI Engineer",
+      "Full Stack Engineer"
+    ],
     "company": "Ipser Labs",
     "tagline": "I build AI products, and the cloud systems that keep them running.",
     "specialization": "AI products · Cloud and DevOps · Data pipelines",

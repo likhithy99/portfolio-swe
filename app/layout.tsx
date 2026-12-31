@@ -19,10 +19,10 @@ const mono = JetBrains_Mono({
 const { profile } = getPortfolio();
 
 export const metadata: Metadata = {
-  title: `${profile.name} | ${profile.role}`,
-  description: `${profile.role} at ${profile.company}. ${profile.tagline}`,
+  title: `${profile.name} | ${profile.roles.join(" and ")}`,
+  description: `${profile.roles.join(" and ")}. ${profile.tagline}`,
   openGraph: {
-    title: `${profile.name} | ${profile.role}`,
+    title: `${profile.name} | ${profile.roles.join(" and ")}`,
     description: profile.tagline,
     type: "website",
     images: [profile.avatar],
