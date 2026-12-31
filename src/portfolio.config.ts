@@ -119,7 +119,7 @@ const config: PortfolioConfig = {
 
   experience: {
     title: 'Four teams, *one habit.*',
-    subtitle: 'Backend at L&T and Infosys, cloud at Globus Medical, AI at Ipser Labs. The habit: caring about software after it ships.',
+    subtitle: 'The stack kept changing: backend at L&T and Infosys, cloud at Globus Medical, AI at Ipser Labs. The habit never did. I care what happens after the code ships.',
     jobs: [
       {
         role: 'AI Software Engineer',
