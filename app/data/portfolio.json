@@ -313,8 +313,8 @@
       "layer": "AI / Full Stack",
       "hook": "Recruiters have quick questions a résumé can't answer. This chatbot answers them, using only facts I wrote myself.",
       "highlights": [
-        "Never guesses",
-        "Book a call"
+        "Live on Vercel",
+        "Never guesses"
       ],
       "story": "I built this so anyone curious about my background could just ask. It only answers from information I wrote down myself, and when it doesn't know something it says so and offers to connect you with me instead of making something up. A \"Book a call\" button opens my calendar right inside the chat.",
       "built": [
@@ -332,14 +332,19 @@
         "Vercel"
       ],
       "github": "https://github.com/likhithy99/portfolio-ai-assistant",
-      "status": "in-progress",
-      "liveUrl": "",
+      "status": "completed",
+      "liveUrl": "https://likhith-ai-assistant.vercel.app/",
       "role": "Solo project",
       "highlight": false,
       "images": [
         {
-          "src": "/projects/paa-minimal.webp",
-          "caption": "The assistant with suggested questions and a Book a call button",
+          "src": "/projects/paa-live-answer.webp",
+          "caption": "The live assistant answering \"What projects has Likhith built?\"",
+          "fit": "cover"
+        },
+        {
+          "src": "/projects/paa-live-home.webp",
+          "caption": "Suggested questions and a Book a call button",
           "fit": "cover"
         },
         {
