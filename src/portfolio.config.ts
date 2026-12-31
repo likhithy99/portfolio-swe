@@ -470,6 +470,9 @@ const config: PortfolioConfig = {
     },
   ],
 
+  // New public repos created from this date on appear in Work automatically (see src/github.ts)
+  githubAuto: { username: 'likhithy99', since: '2026-12-31', exclude: ['portfolio-swe'] },
+
   moments: {
     title: "Numbers I'm *proud of.*",
     subtitle: 'Each one has a story. Ask me about it.',

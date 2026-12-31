@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import config from '../portfolio.config';
+import { allProjects, subscribeGithub } from '../github';
 import { asset, ease, linkProps, Reveal, Rich, SectionLabel, sectionIndex } from '../lib';
 
 export function Certifications() {
@@ -36,15 +37,19 @@ export function Certifications() {
 }
 
 const CARD_COLORS = ['#2563eb', '#8b5cf6', '#ec4899', '#06b6d4', '#10b981', '#f59e0b'];
-const STATUS_COLORS: Record<string, string> = { Live: '#10b981', 'Open source': '#8b5cf6', 'In progress': '#f59e0b' };
+const STATUS_COLORS: Record<string, string> = { Live: '#10b981', 'Open source': '#8b5cf6', 'In progress': '#f59e0b', New: '#06b6d4' };
 
 export function Work() {
-  const projects = config.projects;
+  const projects = useSyncExternalStore(subscribeGithub, allProjects, () => config.projects);
   const [active, setActive] = useState(0);
   const [img, setImg] = useState(0);
   const rail = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const p = projects[active];
+  // When new GitHub projects arrive, start the row at the newest one
+  useEffect(() => {
+    rail.current?.scrollTo({ left: 0 });
+  }, [projects.length]);
+  const p = projects[active] ?? projects[0];
   const imgs = p.images ?? [];
   const shown = imgs[Math.min(img, imgs.length - 1)];
 
@@ -126,6 +131,7 @@ export function Work() {
                     src={asset(proj.images[0].src)}
                     alt=""
                     loading="lazy"
+                    onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
                     className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.06] ${
                       proj.images[0].fit === 'contain' ? 'object-contain p-1.5' : 'object-cover object-top'
                     }`}
@@ -183,6 +189,7 @@ export function Work() {
                       <img
                         src={asset(shown.src)}
                         alt={shown.caption}
+                        onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
                         className={`h-full w-full ${shown.fit === 'contain' ? 'object-contain p-2' : 'object-cover object-top'}`}
                       />
                     </div>

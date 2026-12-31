@@ -148,6 +148,8 @@ export type PortfolioConfig = {
   /** Leave as [] to hide the certifications section. */
   certifications: Cert[];
   projects: Project[];
+  /** Optional. Public GitHub repos created on or after `since` show up as projects by themselves. */
+  githubAuto?: { username: string; since: string; exclude?: string[] };
   moments: { title: RichTitle; subtitle: string; items: Moment[] };
   contact: {
     title: RichTitle;

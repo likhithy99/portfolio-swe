@@ -6,12 +6,13 @@
 import config from './portfolio.config';
 import type { Element, Job, Project } from './types';
 import { usedIn } from './usage';
+import { allProjects } from './github';
 
 export type BotLink = { label: string; href: string };
 export type BotReply = { text: string; bullets?: string[]; links?: BotLink[]; suggest?: string[] };
 
 const NAME = 'Likhith';
-const { experience, projects, skills, certifications, contact, about, moments } = config;
+const { experience, skills, certifications, contact, about, moments } = config;
 const jobs: Job[] = experience?.jobs ?? [];
 const education = experience?.education ?? [];
 
@@ -77,7 +78,7 @@ const findSkills = (q: string) => skills.elements.filter((el) => skillTerms(el).
 const findJobs = (q: string) =>
   jobs.filter((j) => (COMPANY_ALIASES[j.company] ?? [j.company.toLowerCase()]).some((t) => has(q, t)));
 const findProjects = (q: string) =>
-  projects.filter((p) => [p.title.toLowerCase(), ...(PROJECT_ALIASES[p.title] ?? [])].some((t) => has(q, t)));
+  allProjects().filter((p) => [p.title.toLowerCase(), ...(PROJECT_ALIASES[p.title] ?? [])].some((t) => has(q, t)));
 
 /* ---------- Answers ---------- */
 
@@ -137,11 +138,14 @@ const R = {
     bullets: certifications.map((c) => `${c.name} (${c.issuer})`),
     suggest: ['What are his top skills?'],
   }),
-  projects: (): BotReply => ({
-    text: `${NAME} has ${projects.length} projects on this site:`,
-    bullets: projects.map((p) => `${p.title}: ${p.tagline}`),
-    suggest: projects.slice(0, 3).map((p) => `Tell me about ${p.title}`),
-  }),
+  projects: (): BotReply => {
+    const projects = allProjects();
+    return {
+      text: `${NAME} has ${projects.length} projects on this site:`,
+      bullets: projects.map((p) => `${p.title}: ${p.tagline}`),
+      suggest: projects.slice(0, 3).map((p) => `Tell me about ${p.title}`),
+    };
+  },
   skills: (): BotReply => ({
     text: `${NAME} works across ${skills.groups.length} areas. The short version:`,
     bullets: skills.groups.map(
