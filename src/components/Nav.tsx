@@ -65,12 +65,12 @@ export function Nav() {
         </span>
       </a>
 
-      <nav className="glass-surface absolute left-1/2 hidden -translate-x-1/2 gap-0.5 rounded-full p-1 md:flex">
+      <nav className="glass-surface absolute left-1/2 hidden -translate-x-1/2 gap-0.5 rounded-full p-1 min-[1100px]:flex">
         {navItems.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
-            className={`relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
+            className={`relative whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
               active === item.id ? 'text-ink font-semibold' : 'text-muted hover:text-ink'
             }`}
           >
@@ -89,14 +89,14 @@ export function Nav() {
       <div className="flex items-center gap-2">
         <a
           href="#contact"
-          className={`hidden rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all hover:scale-[1.03] md:block ${dark ? 'bg-paper text-ink' : 'bg-ink text-paper'}`}
+          className={`hidden rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all hover:scale-[1.03] min-[1100px]:block ${dark ? 'bg-paper text-ink' : 'bg-ink text-paper'}`}
         >
           Let's talk
         </a>
         <ThemeToggle />
         <button
           onClick={() => setOpen((v) => !v)}
-          className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card/90 backdrop-blur md:hidden"
+          className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card/90 backdrop-blur min-[1100px]:hidden"
           aria-label="Menu"
           aria-expanded={open}
         >
@@ -114,7 +114,7 @@ export function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="absolute inset-x-4 top-16 rounded-3xl border border-line bg-card p-2 shadow-xl md:hidden"
+            className="absolute inset-x-4 top-16 rounded-3xl border border-line bg-card p-2 shadow-xl min-[1100px]:hidden"
           >
             {navItems.map((item) => (
               <a
