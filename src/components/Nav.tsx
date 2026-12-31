@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import config from '../portfolio.config';
+import { ThemeToggle } from './ThemeToggle';
 import { ease } from '../lib';
 
 export const navItems = [
@@ -94,6 +95,7 @@ export function Nav() {
         >
           Let's talk
         </a>
+        <ThemeToggle />
         <button
           onClick={() => setOpen((v) => !v)}
           className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card/90 backdrop-blur md:hidden"

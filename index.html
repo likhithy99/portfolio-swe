@@ -9,6 +9,19 @@
     <meta property="og:description" content="%SITE_DESCRIPTION%" />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f7f6f2" />
+    <script>
+      // Apply the saved theme (or the device setting) before the page paints, so there is no flash
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) {
+            document.documentElement.classList.add('dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0f0f0e');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
