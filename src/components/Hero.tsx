@@ -6,6 +6,39 @@ import { HeroFigure } from './HeroFigure';
 
 const { hero } = config;
 
+// Types each role in the eyebrow ("A / B / C"), one after another
+function RoleTyper({ text }: { text: string }) {
+  const roles = text.split(/\s*\/\s*/).filter(Boolean);
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  const [n, setN] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+  const role = roles[i % roles.length];
+
+  useEffect(() => {
+    if (reduce || roles.length < 2) return;
+    let wait = deleting ? 35 : 75;
+    if (!deleting && n === role.length) wait = 1800;
+    if (deleting && n === 0) wait = 350;
+    const t = window.setTimeout(() => {
+      if (!deleting && n === role.length) setDeleting(true);
+      else if (deleting && n === 0) {
+        setDeleting(false);
+        setI((v) => v + 1);
+      } else setN((v) => v + (deleting ? -1 : 1));
+    }, wait);
+    return () => window.clearTimeout(t);
+  }, [n, deleting, role, reduce, roles.length]);
+
+  if (reduce || roles.length < 2) return <span>{text}</span>;
+  return (
+    <span aria-label={roles.join(', ')} className="inline-flex items-center">
+      <span aria-hidden>{role.slice(0, n)}</span>
+      <span aria-hidden className="ml-0.5 inline-block h-[1.1em] w-[2px] animate-pulse bg-accent" />
+    </span>
+  );
+}
+
 function Placeholder() {
   return (
     <div className="flex h-full flex-col items-center justify-end pb-[18svh]">
@@ -173,7 +206,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            {hero.eyebrow}
+            <RoleTyper text={hero.eyebrow} />
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}

@@ -23,7 +23,7 @@ const config: PortfolioConfig = {
   },
 
   hero: {
-    eyebrow: 'AI Engineer / Full Stack Engineer',
+    eyebrow: 'AI Engineer / Data Engineer / Full Stack Engineer',
     title: 'From notebook to *production.*',
     intro: 'Plenty of AI demos impress on day one. I build the ones that still work on day one hundred.',
     backdropWord: 'LIKHITH',
