@@ -234,3 +234,21 @@
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: #2c2c2c; border-radius: 4px; }
+
+/* Slowly rotating gradient border for the contact card */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.glow-border {
+  position: relative;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), #a855f7, #ec4899, #f97316, rgba(255, 255, 255, 0.08) 40%, rgba(255, 255, 255, 0.08) 60%, #a855f7);
+  animation: spin-border 8s linear infinite;
+  box-shadow: 0 0 80px -20px rgba(236, 72, 153, 0.45);
+}
+@keyframes spin-border { to { --angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .glow-border { animation: none; }
+}
