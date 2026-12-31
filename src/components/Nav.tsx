@@ -67,19 +67,19 @@ export function Nav() {
         </span>
       </a>
 
-      <nav className="absolute left-1/2 hidden -translate-x-1/2 rounded-full border border-line bg-card/80 p-1 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md md:flex">
+      <nav className="glass-surface absolute left-1/2 hidden -translate-x-1/2 gap-0.5 rounded-full p-1 md:flex">
         {navItems.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
             className={`relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
-              active === item.id ? 'text-paper' : 'text-muted hover:text-ink'
+              active === item.id ? 'text-ink' : 'text-muted hover:text-ink'
             }`}
           >
             {active === item.id && (
               <motion.span
                 layoutId="nav-pill"
-                className="absolute inset-0 rounded-full bg-ink"
+                className="glass-bar__thumb"
                 transition={{ type: 'spring', stiffness: 400, damping: 34 }}
               />
             )}
