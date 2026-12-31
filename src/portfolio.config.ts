@@ -135,8 +135,8 @@ const config: PortfolioConfig = {
   },
 
   experience: {
-    title: 'Four teams, *one habit.*',
-    subtitle: 'The problems kept changing: IoT data at L&T, enterprise AI at Infosys, clinical AI at Globus Medical, AI products at Ipser Labs. The habit never did. I care what happens after the code ships.',
+    title: 'Five teams, *one habit.*',
+    subtitle: 'The problems kept changing: IoT data at L&T, computer vision and NLP at Movidu, enterprise AI at Infosys, clinical AI at Globus Medical, AI products at Ipser Labs. The habit never did. I care what happens after the code ships.',
     jobs: [
       {
         role: 'AI Software Engineer',
@@ -185,6 +185,22 @@ const config: PortfolioConfig = {
           'Collected, cleaned, and preprocessed large scale financial data for AI model training, applying Python data science techniques to standardize inputs across 5 data sources and improve downstream model accuracy by 18%.',
         ],
         stack: ['Azure ML', 'LangChain', 'LlamaIndex', 'RAG', 'Python', 'LLMOps'],
+      },
+      {
+        role: 'Intern',
+        company: 'Movidu Technology',
+        location: 'Delhi, India · Remote',
+        start: '05/2021',
+        end: '08/2021',
+        summary: 'Computer vision and NLP models in PyTorch, from raw data to a model in the product.',
+        highlights: [
+          'Built and trained computer vision and NLP models in PyTorch, then evaluated and tuned them for accuracy before they shipped into the product.',
+          'Prepared and cleaned image and text data with NumPy, and built reusable data and training pipelines the team kept using.',
+          'Ran experiments and benchmarks to compare models, then optimized the best approach so training and inference ran faster.',
+          'Automated manual data preparation steps with Python scripts, cutting repetitive work for the team.',
+          'Owned a prototype end to end, from idea to working demo, presented the findings to senior engineers, and documented the models and experiments.',
+        ],
+        stack: ['PyTorch', 'NumPy', 'Python', 'Computer Vision', 'NLP'],
       },
       {
         role: 'Software Developer Intern',
