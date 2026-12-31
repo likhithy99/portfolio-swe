@@ -9,7 +9,7 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
     { label: "LinkedIn", href: social.linkedin, icon: <LinkedInIcon /> },
     { label: "Email", href: social.email && `mailto:${social.email}`, icon: <MailIcon /> },
     { label: "Phone", href: social.phone && `tel:${social.phone.replace(/\s/g, "")}`, icon: <PhoneIcon /> },
-    { label: "Résumé", href: social.resume, icon: <FileIcon /> },
+    { label: "Resume", href: social.resume, icon: <FileIcon /> },
   ].filter((l) => l.href);
 
   return (

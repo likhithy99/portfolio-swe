@@ -72,7 +72,7 @@ export default function Navbar() {
               className="btn btn--ghost"
               style={{ padding: "0.55rem 1.1rem", fontSize: "0.85rem" }}
             >
-              Résumé
+              Resume
             </a>
           )}
           <a
@@ -108,7 +108,7 @@ export default function Navbar() {
           {profile.social.resume && (
             <li>
               <a href={profile.social.resume} target="_blank" rel="noopener noreferrer" className="btn btn--accent">
-                Résumé
+                Resume
               </a>
             </li>
           )}

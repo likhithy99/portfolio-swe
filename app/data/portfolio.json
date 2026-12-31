@@ -455,7 +455,7 @@
       "title": "Portfolio AI Assistant",
       "kicker": "A chatbot about me",
       "layer": "AI / Full Stack",
-      "hook": "Recruiters have quick questions a résumé can't answer. This chatbot answers them, using only facts I wrote myself.",
+      "hook": "Recruiters have quick questions a resume can't answer. This chatbot answers them, using only facts I wrote myself.",
       "highlights": [
         "Live on Vercel",
         "Never guesses"

@@ -46,7 +46,7 @@ export default function Footer() {
   const tiles = [
     social.linkedin && { label: "Connect on LinkedIn", sub: social.linkedin.replace(/^https?:\/\/(www\.)?/, ""), href: social.linkedin, icon: <LinkedInIcon size={20} /> },
     social.github && { label: "Browse my code", sub: social.github.replace(/^https?:\/\/(www\.)?/, ""), href: social.github, icon: <GitHubIcon size={20} /> },
-    social.resume && { label: "Grab my résumé", sub: "PDF on Google Drive", href: social.resume, icon: <FileIcon size={20} /> },
+    social.resume && { label: "Grab my resume", sub: "PDF on Google Drive", href: social.resume, icon: <FileIcon size={20} /> },
   ].filter(Boolean) as { label: string; sub: string; href: string; icon: React.ReactNode }[];
 
   return (
