@@ -64,6 +64,7 @@ export default function HeroSection() {
           </p>
           <h1 className="hero-heading chrome" style={{ ...layer(8), fontSize: "clamp(4.5rem, 20vw, 19rem)" }}>
             {profile.shortName}
+            <span className="sr-only"> {profile.name.split(" ").slice(1).join(" ")}</span>
           </h1>
         </div>
 

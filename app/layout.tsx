@@ -16,11 +16,27 @@ const mono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const { profile } = getPortfolio();
+const { profile, skills, education, experience } = getPortfolio();
+
+// Structured data so search engines and link previews know who this page is about
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.roles.join(", "),
+  worksFor: { "@type": "Organization", name: experience[0]?.company },
+  address: { "@type": "PostalAddress", addressLocality: profile.location },
+  email: `mailto:${profile.social.email}`,
+  sameAs: [profile.social.github, profile.social.linkedin].filter(Boolean),
+  alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
+  knowsAbout: skills.categories.flatMap((c) => c.items).slice(0, 40),
+};
 
 export const metadata: Metadata = {
   title: `${profile.name} | ${profile.roles.join(" and ")}`,
-  description: `${profile.roles.join(" and ")}. ${profile.tagline}`,
+  description: `${profile.name}, ${profile.roles.join(" and ")}. ${profile.tagline} Python, LLMs, RAG, AI agents, React, Next.js, AWS, Kubernetes.`,
+  keywords: [...profile.roles, ...skills.categories.flatMap((c) => c.items).slice(0, 24)],
+  authors: [{ name: profile.name }],
   openGraph: {
     title: `${profile.name} | ${profile.roles.join(" and ")}`,
     description: profile.tagline,
@@ -33,6 +49,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${kanit.variable} ${mono.variable}`}>
       <body className="min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <div className="ambient" aria-hidden>
           <span />
           <span />

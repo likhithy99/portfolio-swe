@@ -29,7 +29,7 @@ export default function Footer() {
     <footer id="contact" className="px-6 pt-28 pb-10 relative overflow-hidden" style={{ borderTop: "1px solid var(--border)" }}>
       <div aria-hidden className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full pointer-events-none" style={{ background: "radial-gradient(closest-side, rgba(236,72,153,0.18), transparent)" }} />
       <div className="relative max-w-[1400px] mx-auto">
-        <p className="eyebrow" data-reveal>06 · Contact</p>
+        <p className="eyebrow" data-reveal>Contact</p>
         <h2 className="chrome font-semibold uppercase mt-4" style={{ fontSize: "clamp(3.2rem, 11vw, 10rem)", lineHeight: 0.88 }} data-reveal>
           Let&apos;s talk
         </h2>

@@ -13,7 +13,7 @@
     "location": "Boston, MA",
     "yearsOfExperience": "3+",
     "avatar": "/avatar.webp",
-    "bio": "I'm an AI Software Engineer at Ipser Labs. I started out writing backend code at Infosys and Larsen & Toubro, then moved into cloud and DevOps at Globus Medical. Along the way I got hooked on one question: how does software get from a laptop to the real world and stay running there? Now I bring that habit to AI. I don't just want a model that works in a notebook, I want a product people can rely on.",
+    "bio": "I'm an AI and full stack engineer with 3+ years of industry experience. Right now I build AI products at Ipser Labs: search over company data, AI agents, fine tuned models, and the cloud systems that run them. Before that I wrote backend services at Infosys and Larsen & Toubro, did cloud and DevOps work at Globus Medical, and earned my MS in Information Systems at Northeastern. What ties it all together is that I care about the whole journey. I don't just want a model that works in a notebook, I want a product people can rely on.",
     "social": {
       "github": "https://github.com/likhithy99",
       "linkedin": "https://linkedin.com/in/likhithy99",
@@ -31,7 +31,7 @@
       "period": "Jun 2026 to Present",
       "location": "",
       "logo": "",
-      "summary": "I build AI products from start to finish: the data they learn from, the models and agents themselves, the checks that keep them honest, and the cloud systems that run them for real users.",
+      "summary": "I build AI products end to end: RAG search over company data, AI agents, fine tuned models, evals and guardrails, and the cloud systems that run them for real users.",
       "highlights": [
         "Build AI features that answer questions from company data, covering every step from cleaning and splitting documents to embeddings, vector search and ranking the best results.",
         "Build AI agents that work through tasks step by step, calling tools and APIs to get real work done instead of just chatting.",
@@ -59,7 +59,7 @@
       "period": "Sep 2025 to Dec 2025",
       "location": "",
       "logo": "/globus_logo.png",
-      "summary": "Cloud and DevOps work: getting our services packaged, deployed and watched properly.",
+      "summary": "Cloud and DevOps for backend services on AWS: containers, CI/CD, infrastructure as code and monitoring.",
       "highlights": [
         "Packaged our backend services with Docker and moved them to AWS, so they ran the same way on every laptop and in the cloud.",
         "Built GitHub Actions pipelines that build, test and deploy every change, so releases no longer depended on manual steps.",
@@ -82,7 +82,7 @@
       "period": "Aug 2021 to Dec 2023",
       "location": "Bangalore, India",
       "logo": "/infosys_logo.png",
-      "summary": "Backend engineering for large enterprise clients, plus the automation around it.",
+      "summary": "Backend engineering in Java, Python and SQL for large enterprise clients, plus the deployment automation around it.",
       "highlights": [
         "Built and looked after backend services in Java and Python for large enterprise clients.",
         "Automated deployments and routine operations work with shell scripts and CI/CD, cutting down on manual release work.",
@@ -105,7 +105,7 @@
       "period": "May 2020 to Aug 2020",
       "location": "Mumbai, India",
       "logo": "/lt_logo.png",
-      "summary": "My first taste of professional engineering: automating repetitive work with Python.",
+      "summary": "Python automation and application development in my first engineering internship.",
       "highlights": [
         "Wrote Python scripts that took care of repetitive engineering tasks automatically.",
         "Helped build application features, following the team's coding and version control practices.",
@@ -118,66 +118,98 @@
       ]
     }
   ],
-  "services": [
-    {
-      "title": "AI and LLM products",
-      "description": "Search over company data, agents that use tools, fine tuning, and the evals and guardrails that make AI safe to put in front of people.",
-      "items": [
-        "RAG",
-        "AI agents",
-        "Fine tuning",
-        "Evals and guardrails"
-      ]
-    },
-    {
-      "title": "Cloud and DevOps",
-      "description": "Docker, Kubernetes, Terraform and CI/CD, so software reaches production on its own and stays healthy once it's there.",
-      "items": [
-        "AWS and GCP",
-        "Kubernetes",
-        "Terraform",
-        "CI/CD"
-      ]
-    },
-    {
-      "title": "Backend and APIs",
-      "description": "Fast, dependable services in Python, Go and Java, from REST and gRPC APIs to load balancers and caches.",
-      "items": [
-        "Python",
-        "Go",
-        "Java",
-        "gRPC"
-      ]
-    },
-    {
-      "title": "Data pipelines",
-      "description": "Batch and streaming pipelines with Airflow and Kafka that check their own data before anyone relies on it.",
-      "items": [
-        "Airflow",
-        "Kafka",
-        "PostgreSQL",
-        "Data quality"
-      ]
-    }
-  ],
   "skills": {
     "categories": [
       {
-        "name": "Cloud Platforms",
+        "name": "AI and LLMs",
         "items": [
-          "AWS",
-          "GCP"
+          "LLMs",
+          "RAG",
+          "AI Agents",
+          "Vector Search",
+          "Fine Tuning (LoRA, DPO)",
+          "LLM Evals and Guardrails",
+          "PyTorch",
+          "Hugging Face",
+          "Transformers",
+          "LLM Pretraining",
+          "Model Serving"
         ]
       },
       {
-        "name": "DevOps & CI/CD",
+        "name": "Machine Learning",
         "items": [
-          "GitHub Actions",
-          "CI/CD Pipelines",
+          "Machine Learning",
+          "NLP",
+          "sklearn",
+          "XGBoost",
+          "LightGBM",
+          "SHAP",
+          "Model Evaluation",
+          "Feature Engineering",
+          "pandas",
+          "NumPy"
+        ]
+      },
+      {
+        "name": "Languages",
+        "items": [
+          "Python",
+          "TypeScript",
+          "JavaScript",
+          "Java",
+          "Go",
+          "SQL"
+        ]
+      },
+      {
+        "name": "Backend",
+        "items": [
+          "FastAPI",
+          "Node.js",
+          "Express",
+          "REST APIs",
+          "gRPC",
+          "Microservices"
+        ]
+      },
+      {
+        "name": "Frontend",
+        "items": [
+          "React",
+          "Next.js",
+          "Tailwind CSS",
+          "Vite",
+          "Streamlit"
+        ]
+      },
+      {
+        "name": "Cloud and DevOps",
+        "items": [
+          "AWS",
+          "GCP",
           "Docker",
           "Kubernetes",
+          "Helm",
           "Terraform",
+          "Ansible",
+          "GitHub Actions",
+          "CI/CD",
+          "ArgoCD",
           "Linux"
+        ]
+      },
+      {
+        "name": "Data and Databases",
+        "items": [
+          "PostgreSQL",
+          "MongoDB",
+          "Redis",
+          "DynamoDB",
+          "ChromaDB",
+          "Kafka",
+          "Airflow",
+          "ETL"
         ]
       },
       {
@@ -185,55 +217,8 @@
         "items": [
           "Prometheus",
           "Grafana",
-          "Monitoring & Alerting",
-          "On call and incident response"
-        ]
-      },
-      {
-        "name": "Languages",
-        "items": [
-          "Python",
-          "Java",
-          "Go",
-          "TypeScript",
-          "SQL"
-        ]
-      },
-      {
-        "name": "Backend & Data",
-        "items": [
-          "REST APIs",
-          "PostgreSQL",
-          "DynamoDB",
-          "Microservices"
-        ]
-      },
-      {
-        "name": "Machine Learning & Data Science",
-        "items": [
-          "Machine Learning",
-          "sklearn",
-          "XGBoost / LightGBM",
-          "Model Evaluation & Calibration",
-          "SHAP / Explainable AI",
-          "Feature Engineering",
-          "pandas / NumPy"
-        ]
-      },
-      {
-        "name": "NLP, LLMs & Deep Learning",
-        "items": [
-          "NLP",
-          "Deep Learning",
-          "Transformers (DistilBERT)",
-          "LLM Pretraining (from scratch)",
-          "Fine tuning (LoRA, DPO)",
-          "RAG & Hybrid Retrieval",
-          "LLM Inference & Serving",
-          "PyTorch",
-          "Hugging Face",
-          "Model Serving (FastAPI)",
-          "Streamlit"
+          "Alerting",
+          "Incident Response"
         ]
       }
     ]
@@ -257,6 +242,11 @@
     "Google Cloud Professional Cloud Architect",
     "Microsoft Technical Associate"
   ],
+  "beyondWork": {
+    "intro": "",
+    "leadership": [],
+    "hobbies": []
+  },
   "projectGroups": [
     {
       "id": "ai",

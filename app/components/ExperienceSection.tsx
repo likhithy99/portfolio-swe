@@ -69,9 +69,9 @@ export default function ExperienceSection() {
     <section id="experience" className="py-28 px-6">
       <div className="max-w-[1400px] mx-auto">
         <SectionHeader
-          label="02 · Experience"
-          title="Where I've worked"
-          intro="From backend code at L&T and Infosys, to cloud and DevOps at Globus Medical, to building AI products at Ipser Labs."
+          label="Experience"
+          title="Experience"
+          intro="Four roles across AI, cloud, DevOps and backend engineering."
         />
         <ol className="mt-14 list-none p-0 m-0" style={{ borderBottom: "1px solid var(--border)" }}>
           {experience.map((e, i) => (

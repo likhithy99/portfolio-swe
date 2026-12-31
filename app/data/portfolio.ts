@@ -38,7 +38,12 @@ export type Experience = {
   tags: string[];
 };
 
-export type Service = { title: string; description: string; items: string[] };
+/** Leadership, community work and hobbies. The section hides itself while empty. */
+export type BeyondWork = {
+  intro: string;
+  leadership: { title: string; org: string; period: string; points: string[] }[];
+  hobbies: { title: string; text: string }[];
+};
 
 export type ProjectImage = { src: string; caption: string; fit: "cover" | "contain" };
 
@@ -69,10 +74,10 @@ export type Testimonial = { id: string; quote: string; name: string; role: strin
 export type Portfolio = {
   profile: Profile;
   experience: Experience[];
-  services: Service[];
   skills: { categories: { name: string; items: string[] }[] };
   education: { school: string; degree: string; period: string; location: string }[];
   certifications: string[];
+  beyondWork: BeyondWork;
   projectGroups: ProjectGroup[];
   projects: Project[];
   testimonials: Testimonial[];

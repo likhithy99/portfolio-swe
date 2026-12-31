@@ -48,7 +48,7 @@ export default function Navbar() {
         }}
       >
         <a href="#home" className="text-lg font-semibold tracking-wide">
-          <span className="chrome">{profile.shortName.toUpperCase()}</span>
+          <span className="chrome">{profile.name.toUpperCase()}</span>
           <span className="accent-text">.</span>
         </a>
 
@@ -62,13 +62,26 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <a
-          href={`mailto:${profile.social.email}`}
-          className="hidden md:inline-flex btn btn--accent"
-          style={{ padding: "0.55rem 1.1rem", fontSize: "0.85rem" }}
-        >
-          Say hello
-        </a>
+        <div className="hidden md:flex items-center gap-2">
+          {profile.social.resume && (
+            <a
+              href={profile.social.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--ghost"
+              style={{ padding: "0.55rem 1.1rem", fontSize: "0.85rem" }}
+            >
+              Résumé
+            </a>
+          )}
+          <a
+            href={`mailto:${profile.social.email}`}
+            className="btn btn--accent"
+            style={{ padding: "0.55rem 1.1rem", fontSize: "0.85rem" }}
+          >
+            Say hello
+          </a>
+        </div>
 
         <button
           className="md:hidden btn btn--ghost btn--icon"
@@ -91,6 +104,13 @@ export default function Navbar() {
               </a>
             </li>
           ))}
+          {profile.social.resume && (
+            <li>
+              <a href={profile.social.resume} target="_blank" rel="noopener noreferrer" className="btn btn--accent">
+                Résumé
+              </a>
+            </li>
+          )}
         </ul>
       )}
     </header>

@@ -6,7 +6,7 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="py-28 px-6">
       <div className="max-w-[1400px] mx-auto">
-        <SectionHeader label="05 · Skills" title="My toolkit" intro="The tools I use most, grouped by what they're for." />
+        <SectionHeader label="Skills" title="Skills" intro="Everything here is something I've used in a job or a project on this page." />
         <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {skills.categories.map((c) => (
             <div key={c.name} className="card p-7" data-reveal>

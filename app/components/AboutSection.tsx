@@ -13,7 +13,7 @@ export default function AboutSection() {
     <section id="about" className="py-28 px-6">
       <div className="max-w-[1400px] mx-auto grid lg:grid-cols-[1.3fr_1fr] gap-14">
         <div>
-          <SectionHeader label="01 · About" title="About me" />
+          <SectionHeader label="About" title="About me" />
           <p
             className="mt-8 text-xl sm:text-2xl leading-relaxed"
             style={{ color: "var(--text)", wordBreak: "normal", overflowWrap: "normal" }}

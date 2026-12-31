@@ -60,8 +60,8 @@ export default function ProjectsSection() {
       <div className="max-w-[1400px] mx-auto">
         <div className="px-2 sm:px-0">
           <SectionHeader
-            label="04 · Projects"
-            title="Things I've built"
+            label="Projects"
+            title="Projects"
             intro="Grouped by what they do. Tap any project to see the story, screenshots and what I learned."
           />
         </div>

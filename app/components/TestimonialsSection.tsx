@@ -9,7 +9,7 @@ export default function TestimonialsSection() {
   return (
     <section id="testimonials" className="py-28">
       <div className="max-w-[1400px] mx-auto px-6">
-        <SectionHeader label="06 · Kind words" title="What people say" />
+        <SectionHeader label="Kind words" title="What people say" />
       </div>
       <div className="marquee mt-14">
         <ul className="marquee__track list-none p-0 m-0">
