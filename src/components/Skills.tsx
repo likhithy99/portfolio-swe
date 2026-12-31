@@ -84,7 +84,7 @@ export function Skills() {
                 aria-selected={on}
                 onClick={() => setFilter(g.id)}
                 className={`relative shrink-0 rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
-                  on ? 'text-ink' : 'text-muted hover:text-ink'
+                  on ? 'text-ink font-semibold' : 'text-muted hover:text-ink'
                 }`}
               >
                 {on && (

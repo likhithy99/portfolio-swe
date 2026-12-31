@@ -49,8 +49,8 @@ export function Nav() {
 
   return (
     <motion.header
-      initial={{ y: -30, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
+      initial={{ y: -80 }}
+      animate={{ y: 0 }}
       transition={{ duration: 0.9, delay: 0.3, ease }}
       className="section-pad fixed inset-x-0 top-0 z-50 flex items-center justify-between py-4"
     >
@@ -73,7 +73,7 @@ export function Nav() {
             key={item.id}
             href={`#${item.id}`}
             className={`relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
-              active === item.id ? 'text-ink' : 'text-muted hover:text-ink'
+              active === item.id ? 'text-ink font-semibold' : 'text-muted hover:text-ink'
             }`}
           >
             {active === item.id && (

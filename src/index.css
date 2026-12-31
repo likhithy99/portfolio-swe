@@ -239,31 +239,83 @@ html.dark .glass-bar {
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.4), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
 }
-.glass-bar__thumb {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.75));
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 0 0 1px color-mix(in srgb, var(--color-accent) 40%, transparent),
-    0 6px 16px -6px color-mix(in srgb, var(--color-accent) 65%, transparent);
-}
-html.dark .glass-bar__thumb {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 0 1px color-mix(in srgb, var(--color-accent) 50%, transparent), 0 6px 18px -6px color-mix(in srgb, var(--color-accent) 75%, transparent);
-}
 
 /* Same glass look as .glass-bar, without layout rules, for elements positioned by utilities (the nav) */
 .glass-surface {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(250, 249, 246, 0.78));
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(14, 14, 14, 0.06), 0 10px 28px -14px rgba(14, 14, 14, 0.3);
   backdrop-filter: blur(16px) saturate(180%);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
 }
 html.dark .glass-surface {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  background: linear-gradient(180deg, rgba(34, 34, 32, 0.88), rgba(20, 20, 19, 0.82));
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.4), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+}
+
+/* Selected option: glass that glows, breathes, and shimmers when it lands */
+.glass-bar__thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 140% at 50% 0%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55) 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 6%, white), color-mix(in srgb, var(--color-accent) 14%, white));
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 14px color-mix(in srgb, var(--color-accent) 22%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 55%, transparent),
+    0 0 16px color-mix(in srgb, var(--color-accent) 45%, transparent),
+    0 0 34px color-mix(in srgb, var(--color-accent) 22%, transparent);
+  animation: thumb-breathe 3.2s ease-in-out infinite;
+}
+.glass-bar__thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.9) 48%, transparent 66%);
+  transform: translateX(-120%);
+  animation: thumb-shimmer 0.9s ease-out 0.15s both;
+}
+html.dark .glass-bar__thumb {
+  background:
+    radial-gradient(120% 140% at 50% 0%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06) 65%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 30%, transparent), color-mix(in srgb, var(--color-accent) 14%, transparent));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 0 14px color-mix(in srgb, var(--color-accent) 35%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 70%, transparent),
+    0 0 18px color-mix(in srgb, var(--color-accent) 65%, transparent),
+    0 0 42px color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+html.dark .glass-bar__thumb::after {
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.35) 48%, transparent 66%);
+}
+@keyframes thumb-breathe {
+  50% {
+    filter: brightness(1.04) drop-shadow(0 0 10px color-mix(in srgb, var(--color-accent) 40%, transparent));
+  }
+}
+@keyframes thumb-shimmer {
+  to { transform: translateX(120%); }
+}
+
+/* Selected cards glow too */
+.glass-card[aria-selected='true'] {
+  animation: card-breathe 3.2s ease-in-out infinite;
+}
+@keyframes card-breathe {
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -10px 24px -16px color-mix(in srgb, var(--color-accent) 45%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--color-accent) 55%, transparent),
+      0 0 26px -2px color-mix(in srgb, var(--color-accent) 45%, transparent),
+      0 22px 46px -20px color-mix(in srgb, var(--color-accent) 70%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-bar__thumb, .glass-bar__thumb::after, .glass-card[aria-selected='true'] { animation: none; }
 }

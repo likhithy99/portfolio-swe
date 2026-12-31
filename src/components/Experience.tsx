@@ -88,7 +88,7 @@ export function Experience() {
                   onClick={() => setActive(i)}
                   onKeyDown={(e) => onKey(e, i)}
                   className={`relative shrink-0 rounded-full px-5 py-2.5 text-[14px] font-medium transition-colors ${
-                    on ? 'text-ink' : 'text-muted hover:text-ink'
+                    on ? 'text-ink font-semibold' : 'text-muted hover:text-ink'
                   }`}
                 >
                   {on && (
