@@ -36,6 +36,7 @@ const personJsonLd = {
 export const viewport: Viewport = { themeColor: "#0b0d12", colorScheme: "dark" };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://likhith-portfolio-website.vercel.app"),
   title: `${profile.name} | ${profile.roles.join(" and ")}`,
   description: `${profile.name}, ${profile.roles.join(" and ")}. ${profile.tagline} Python, LLMs, RAG, AI agents, React, Next.js, AWS, Kubernetes.`,
   keywords: [...profile.roles, ...skills.categories.flatMap((c) => c.items).slice(0, 24)],
