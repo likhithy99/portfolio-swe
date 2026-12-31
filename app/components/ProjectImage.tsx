@@ -25,7 +25,7 @@ export default function ProjectImage({
   return (
     <div
       className="w-full h-full flex items-center justify-center"
-      style={{ background: img.fit === "contain" ? (isDiagram ? "#0c0c0c" : "#fff") : "var(--surface-2)" }}
+      style={{ background: img.fit === "contain" ? (isDiagram ? "#0b0d12" : "#fff") : "var(--surface-2)" }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

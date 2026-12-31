@@ -55,11 +55,11 @@ export default function Footer() {
         <div className="glow-border rounded-[40px]" data-reveal>
           <div
             className="relative overflow-hidden rounded-[39px] px-6 py-14 sm:px-14 sm:py-20"
-            style={{ background: "linear-gradient(180deg, #1c1b20, #121114)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)" }}
+            style={{ background: "linear-gradient(180deg, #171b24, #0f1218)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)" }}
           >
             {/* soft colour inside the card */}
-            <div aria-hidden className="absolute -top-40 -right-32 w-[560px] h-[560px] rounded-full pointer-events-none" style={{ background: "radial-gradient(closest-side, rgba(236,72,153,0.35), transparent)", filter: "blur(20px)" }} />
-            <div aria-hidden className="absolute -bottom-48 -left-32 w-[520px] h-[520px] rounded-full pointer-events-none" style={{ background: "radial-gradient(closest-side, rgba(168,85,247,0.35), transparent)", filter: "blur(20px)" }} />
+            <div aria-hidden className="absolute -top-40 -right-32 w-[560px] h-[560px] rounded-full pointer-events-none" style={{ background: "radial-gradient(closest-side, rgba(37,99,235,0.3), transparent)", filter: "blur(20px)" }} />
+            <div aria-hidden className="absolute -bottom-48 -left-32 w-[520px] h-[520px] rounded-full pointer-events-none" style={{ background: "radial-gradient(closest-side, rgba(79,70,229,0.35), transparent)", filter: "blur(20px)" }} />
 
             <div className="relative grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-end">
               <div>

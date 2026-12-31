@@ -33,7 +33,7 @@ export default function ProjectTile({
         <div
           aria-hidden
           className="absolute inset-0"
-          style={{ background: "linear-gradient(180deg, transparent 55%, rgba(12,12,12,0.55))" }}
+          style={{ background: "linear-gradient(180deg, transparent 55%, rgba(11,13,18,0.55))" }}
         />
         <div className="absolute top-3 left-3 flex gap-2">
           {project.liveUrl && (

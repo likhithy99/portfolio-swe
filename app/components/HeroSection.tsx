@@ -49,7 +49,7 @@ export default function HeroSection() {
             width: "min(70vw, 900px)",
             height: "min(70vw, 900px)",
             background:
-              "radial-gradient(closest-side, rgba(168,85,247,0.35), rgba(236,72,153,0.18) 45%, rgba(249,115,22,0.08) 70%, transparent)",
+              "radial-gradient(closest-side, rgba(79,70,229,0.4), rgba(37,99,235,0.2) 45%, rgba(34,211,238,0.08) 70%, transparent)",
             filter: "blur(20px)",
           }}
         />

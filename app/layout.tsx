@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Kanit } from "next/font/google";
 import "./globals.css";
 import RevealObserver from "./components/RevealObserver";
@@ -31,6 +31,9 @@ const personJsonLd = {
   alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
   knowsAbout: skills.categories.flatMap((c) => c.items).slice(0, 40),
 };
+
+// Matches the page background so mobile browser bars blend in, like iOS apps
+export const viewport: Viewport = { themeColor: "#0b0d12", colorScheme: "dark" };
 
 export const metadata: Metadata = {
   title: `${profile.name} | ${profile.roles.join(" and ")}`,

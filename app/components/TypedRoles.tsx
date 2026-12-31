@@ -46,7 +46,7 @@ export default function TypedRoles({ roles }: { roles: string[] }) {
         <span
           aria-hidden
           className="inline-block align-[-0.12em] ml-1 w-[3px] h-[1em] rounded-full"
-          style={{ background: "var(--magenta)", animation: "pulse 1s steps(1) infinite" }}
+          style={{ background: "var(--cyan-light)", animation: "pulse 1s steps(1) infinite" }}
         />
       )}
     </p>
