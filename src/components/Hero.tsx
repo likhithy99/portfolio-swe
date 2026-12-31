@@ -2,6 +2,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { useEffect, useRef, useState } from 'react';
 import config from '../portfolio.config';
 import { asset, ease, linkProps, Rich } from '../lib';
+import { HeroFigure } from './HeroFigure';
 
 const { hero } = config;
 
@@ -132,6 +133,14 @@ export function Hero() {
             loop
             playsInline
           />
+        ) : hero.poster && hero.yoyoAnchor ? (
+          <motion.div
+            className="absolute bottom-0 left-1/2 w-[min(100%,calc(72svh*0.75))] -translate-x-1/2 md:w-[min(100%,calc(90svh*0.75))]"
+            animate={reduce ? undefined : { y: [0, -5, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <HeroFigure src={hero.poster} alt={config.site.logo} anchor={hero.yoyoAnchor} />
+          </motion.div>
         ) : hero.poster ? (
           <motion.img
             src={asset(hero.poster)}
@@ -146,12 +155,12 @@ export function Hero() {
       </motion.div>
 
       {/* Fade the bottom of the avatar into the page */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58svh] bg-gradient-to-t from-paper from-35% via-paper/90 to-transparent md:h-[30svh] md:via-paper/60" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58svh] bg-gradient-to-t from-paper from-35% via-paper/90 to-transparent md:h-[12svh] md:via-paper/60" />
 
       {/* Text */}
       <motion.div
         style={{ y: reduce ? 0 : textY, opacity: fade }}
-        className="section-pad absolute inset-x-0 bottom-0 flex items-end justify-between gap-8 pb-8 md:pb-12"
+        className="section-pad pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-8 pb-8 md:pb-12 [&_a]:pointer-events-auto [&_button]:pointer-events-auto"
       >
         <div className="max-w-[34rem]">
           <motion.p

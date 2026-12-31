@@ -31,6 +31,8 @@ export type HeroConfig = {
   videoTransparent?: string;
   /** Optional transparent poster (.webp or .png) to pair with videoTransparent. */
   posterTransparent?: string;
+  /** Optional: where the dangling hand is in the poster, as fractions [x, y]. Adds a playable yo-yo there. */
+  yoyoAnchor?: [number, number];
   primaryCta: Link;
   secondaryCta?: Link;
   /** Two or three tiny facts shown at bottom-right of the hero. */
