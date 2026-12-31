@@ -25,7 +25,7 @@ const config: PortfolioConfig = {
   hero: {
     eyebrow: 'AI Engineer / Full Stack Engineer',
     title: 'From notebook to *production.*',
-    intro: 'I take AI from a clever demo to something people can rely on, then build the cloud that keeps it standing.',
+    intro: 'Plenty of AI demos impress on day one. I build the ones that still work on day one hundred.',
     backdropWord: 'LIKHITH',
     video: '',
     poster: 'media/hero.png',
