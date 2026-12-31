@@ -28,7 +28,7 @@ const config: PortfolioConfig = {
     intro: 'I take AI from a clever demo to something people can rely on, then build the cloud that keeps it standing.',
     backdropWord: 'LIKHITH',
     video: '',
-    poster: 'media/hero.jpg',
+    poster: 'media/hero.png',
     videoTransparent: '',
     posterTransparent: '',
     primaryCta: { label: 'See my work', href: '#work' },
@@ -197,73 +197,239 @@ const config: PortfolioConfig = {
       title: 'AutoLearn',
       tagline: 'An AI platform with a model I trained myself.',
       description:
-        'I wanted to know how tools like ChatGPT really work, so I built my own, including the language model inside it. You can chat with my 101M parameter model right in your browser.',
+        "Everyone uses AI through someone else's API. I wanted to know what happens on the other side, so I built the whole thing, model included.",
+      story:
+        "Here's the question that started it: what actually happens after you hit send in ChatGPT? Reading about it wasn't enough, so I built my own version from the ground up. AutoLearn is an AI platform a company could pay for. It speaks the same language as OpenAI's tools, answers questions from a company's own documents, and quietly gets better from feedback. Under the hood runs a language model I trained myself, on an engine I wrote myself. You can chat with it right now, and it runs entirely in your browser, so nothing you type ever leaves your device.",
+      built: [
+        'Wrote every part of the language model myself, from cleaning the training text to the training loop, and trained a 101 million parameter version on free Kaggle GPUs.',
+        'Built my own engine for running models. Answering several people in a single pass made it 1.9 times faster, and it can guarantee JSON answers are always valid.',
+        'Made it learn from feedback safely: a new version only goes live if it beats the current one on questions it has never seen.',
+        'Set it up to run as a real business, with API keys, usage limits, Stripe payments and monitoring.',
+      ],
       stack: ['Python', 'PyTorch', 'LLM', 'FastAPI', 'RAG'],
       status: 'Live',
       link: { label: 'Try the live chat', href: 'https://likhithy99.github.io/autolearn-chat' },
+      github: 'https://github.com/likhithy99/autolearn-api',
+      images: [
+        { src: 'projects/autolearn-chat-poem.webp', caption: 'Asking the 101M model I trained for a poem' },
+        { src: 'projects/autolearn-chat.webp', caption: 'AutoLearn Chat runs right in your browser' },
+        { src: 'projects/autolearn-arch.webp', caption: 'How the platform fits together', fit: 'contain' },
+      ],
     },
     {
       title: 'TalentPulse',
       tagline: 'Who might leave, and why.',
       description:
-        'Predicts which employees might leave, explains why in plain words, and lets HR test what a raise or promotion would change. Built on data for 1,470 employees.',
+        'Companies usually find out someone is leaving when the resignation letter lands. TalentPulse tries to spot it months earlier, and explains why.',
+      story:
+        "A resignation rarely comes out of nowhere. The signs are usually there: long hours, a pay gap, a promotion that never came. My teammate and I built TalentPulse to read those signs across 1,470 employees in IBM's public HR data. It doesn't just hand HR a scary percentage. It explains each person's risk in plain words, ranks who matters most to keep, and lets you play out what if: give someone a raise and watch their risk drop from 64% to 49%.",
+      built: [
+        'Trained an XGBoost model and tuned it so a 60% risk really means about 60%.',
+        'Used SHAP to explain every score in plain words, like "works overtime" or "no recent promotion".',
+        'Built a what if simulator that rescores an employee live as you change their pay, overtime or promotion timing.',
+        'Ranked people by risk and by what losing them would cost, so HR knows where to start.',
+      ],
       stack: ['Python', 'XGBoost', 'SHAP', 'Streamlit'],
       status: 'Live',
       link: { label: 'Open the dashboard', href: 'https://talent-pulse-01.streamlit.app' },
+      github: 'https://github.com/likhithy99/talent-pulse',
+      images: [
+        { src: 'projects/talentpulse-overview.webp', caption: 'The live dashboard: risk across 1,470 employees' },
+        { src: 'projects/talentpulse-whatif.webp', caption: 'The what if simulator' },
+        { src: 'projects/talentpulse-drilldown.webp', caption: 'Why one employee is flagged' },
+        { src: 'projects/talentpulse-shap.webp', caption: 'What drives attrition across the company', fit: 'contain' },
+      ],
     },
     {
       title: 'Portfolio AI Assistant',
       tagline: 'A chatbot that never guesses.',
       description:
-        "Recruiters have quick questions a resume can't answer. This chatbot answers them, using only facts I wrote myself, and offers a call when it doesn't know.",
+        "Recruiters have questions at midnight. I'm asleep. So I built a chatbot that answers for me, and only ever says true things.",
+      story:
+        "Recruiters often have one quick question a resume can't answer, usually at an hour when I'm offline. So I built a chatbot that answers for me. The part I cared about most: it must never make things up. It only answers from facts I wrote myself, and when it doesn't know something it says so and offers to book a call instead of guessing. It's live, so go ahead and ask it anything about my work.",
+      built: [
+        'Made it find the few facts about me that best match each question, and hand only those to Google Gemini to write the answer.',
+        'Kept the AI key on the server so it never reaches the browser.',
+        "Skipped a database on purpose. One person's background is small, so a single file is faster and costs nothing.",
+        'Designed five visual themes, each with a light and dark mode, plus a Book a call button.',
+      ],
       stack: ['RAG', 'Gemini', 'React', 'Vercel'],
       status: 'Live',
       link: { label: 'Ask it something', href: 'https://likhith-ai-assistant.vercel.app/' },
+      github: 'https://github.com/likhithy99/portfolio-ai-assistant',
+      images: [
+        { src: 'projects/paa-live-answer.webp', caption: 'The live assistant answering a real question' },
+        { src: 'projects/paa-live-home.webp', caption: 'Suggested questions and a Book a call button' },
+        { src: 'projects/paa-synthwave.webp', caption: 'Same chat in the Synthwave theme' },
+      ],
     },
     {
       title: 'GateKeeper',
       tagline: '21,900 requests a second. Zero errors.',
       description:
-        'A load balancer I wrote in Go to understand what happens inside one. It spreads gRPC requests across servers and moves on when one goes down.',
-      stack: ['Go', 'gRPC', 'Prometheus'],
+        'Every big website has a traffic cop deciding which server handles your request. I wrote my own in Go to see how it thinks.',
+      story:
+        "Load balancers are the invisible traffic cops of the internet. You configure one and forget it. I wanted to understand what goes on inside, so I wrote my own in Go. GateKeeper sits in front of several servers, picks one for every request, and quietly moves on when a server goes down. Then I threw 10,000 requests at it from 50 clients at once. It handled about 21,900 requests a second without a single error, and 99% of requests finished in under 6.4 milliseconds.",
+      built: [
+        'Kept connections to every server open, so no request waits for a new one.',
+        'Added two ways to pick a server, switchable while it runs: take turns, or choose the least busy.',
+        'Made it fail over automatically when a server stops answering.',
+        'Reported every request, timing and server switch to Prometheus.',
+      ],
+      stack: ['Go', 'gRPC', 'Protocol Buffers', 'Prometheus'],
       status: 'Open source',
       link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/gatekeeper' },
+      images: [{ src: 'projects/gatekeeper.webp', caption: 'GateKeeper in front of three servers, with load test results', fit: 'contain' }],
     },
     {
-      title: 'Live Sales Pipeline',
-      tagline: 'Totals that stay right, even with late data.',
+      title: 'Private Document Q&A',
+      tagline: 'Answers with sources, fully offline.',
       description:
-        'Orders stream in nonstop through Kafka, and sales per product stay up to date within minutes. Saving is safe to repeat, so nothing ever counts twice.',
-      stack: ['Kafka', 'Python', 'PostgreSQL', 'Docker'],
-      status: 'Open source',
-      link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/kafka-streaming-etl' },
-    },
-    {
-      title: 'Crypto Market Pipeline',
-      tagline: 'Bad data never reaches a report.',
-      description:
-        'A scheduled Airflow pipeline that pulls live prices, cleans them and checks them. If any check fails, nothing gets published.',
-      stack: ['Airflow', 'Python', 'PostgreSQL', 'pandas'],
-      status: 'Open source',
-      link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/airflow-batch-etl' },
-    },
-    {
-      title: 'Kubernetes with Helm',
-      tagline: 'Every piece by hand, then one command.',
-      description:
-        'I set up every Kubernetes piece by hand to understand it, then packaged it all with Helm so it installs, upgrades and rolls back with one command.',
-      stack: ['Kubernetes', 'Helm', 'Docker', 'NGINX'],
-      status: 'Open source',
-      link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/kubernetes-deployment' },
+        'Ask your documents a question and get an answer with its sources, from an AI that never leaves your laptop.',
+      story:
+        "AI chatbots have a confidence problem: they'll make things up and sound sure about it. One fix is to make the AI look things up first. This project does exactly that, entirely on my own machine. It reads your documents, finds the pieces that match your question, and has a local Llama 3.2 model answer only from those, with the sources shown underneath. No data leaves the laptop, and there's no bill per question. The core works today, and I'm now getting it ready to run on Kubernetes.",
+      built: [
+        'Cut documents into small overlapping pieces and stored each one by its meaning in ChromaDB.',
+        'Made every question pull up the closest pieces and pass them to a local Llama 3.2 model.',
+        'Returned the sources with every answer, so you can check where it came from.',
+      ],
+      stack: ['RAG', 'FastAPI', 'ChromaDB', 'Ollama'],
+      status: 'In progress',
+      link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/rag-llm-platform' },
+      images: [{ src: 'projects/rag.webp', caption: 'How a question becomes an answer with sources', fit: 'contain' }],
     },
     {
       title: 'Customer Review Classifier',
       tagline: 'Is the big model worth it?',
       description:
-        'I measured it. The small model was almost as accurate as DistilBERT and about 20 times faster, so it is the better pick unless every point of accuracy matters.',
+        'Everyone reaches for the biggest AI model. I measured whether it is actually worth it. Mostly, it is not.',
+      story:
+        'There is a habit in AI right now: use the biggest model you can. I wanted to know if that really pays off, so I sorted customer reviews by mood and product type with two models, a simple fast one and a fine tuned DistilBERT. The big model won, but only just: 0.899 against 0.889, while being about 20 times slower and 79 times larger. Where they disagreed, sarcasm and phrases like "not bad at all" tripped up the small one. My take: start small, and only pay for size when that last point of accuracy really matters.',
+      built: [
+        'Tested both models on exactly the same reviews, so the comparison is fair.',
+        'Dug into the real mistakes and measured how often sarcasm and negation caused them.',
+        'Served the model through a small FastAPI service with health checks and monitoring.',
+        'Turned predictions into business findings, with statistical checks so noise is not mistaken for a trend.',
+      ],
       stack: ['Python', 'NLP', 'DistilBERT', 'LightGBM'],
       status: 'Open source',
       link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/nlp-review-insights' },
+      images: [
+        { src: 'projects/reviews-by-category.webp', caption: 'The mood of reviews in each product category', fit: 'contain' },
+        { src: 'projects/reviews-negative-drivers.webp', caption: 'Where the unhappy customers are', fit: 'contain' },
+        { src: 'projects/reviews-confusion.webp', caption: 'Where the bigger model gets it right and wrong', fit: 'contain' },
+      ],
+    },
+    {
+      title: 'Live Sales Pipeline',
+      tagline: 'Totals that stay right, even with messy data.',
+      description:
+        'Real data shows up late, out of order and sometimes twice. This pipeline keeps the totals right anyway.',
+      story:
+        'Live numbers sound simple until you meet real data. Orders arrive late. Services crash halfway through. Messages get delivered twice. I built this pipeline to keep a running total of sales per product while all of that happens. Three small services pass the work along through Kafka: one creates orders, one adds them up in short time windows, and one saves the totals. Late orders still count, and a crash never makes anything count twice.',
+      built: [
+        'Split the work into three independent services that only talk through Kafka.',
+        'Gave every time window a short grace period, so slightly late orders still count.',
+        'Made saving safe to repeat, so a crash and a resend never double count.',
+      ],
+      stack: ['Kafka', 'Python', 'PostgreSQL', 'Docker'],
+      status: 'Open source',
+      link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/kafka-streaming-etl' },
+      images: [{ src: 'projects/kafka.webp', caption: 'How orders flow through the pipeline', fit: 'contain' }],
+    },
+    {
+      title: 'Crypto Market Pipeline',
+      tagline: 'It would rather stop than be wrong.',
+      description:
+        'A report is only as good as the data behind it. This pipeline would rather stop than publish something wrong.',
+      story:
+        "Bad data is sneaky. It doesn't crash anything, it just quietly ends up in a report someone trusts. I built this pipeline the way a careful data team would. Every scheduled run pulls live crypto prices, keeps an untouched copy, cleans them, and then checks everything: missing values, negative prices, odd row counts, stale data. If a single check fails, nothing gets published.",
+      built: [
+        'Organised the data in three layers in PostgreSQL: raw, cleaned, and ready for reports.',
+        'Made every run process only what is new and never create duplicates, so it is always safe to rerun.',
+        'Wrote unit tests for the cleaning and checking logic, with automatic retries and alerts.',
+      ],
+      stack: ['Airflow', 'Python', 'PostgreSQL', 'pandas'],
+      status: 'Open source',
+      link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/airflow-batch-etl' },
+      images: [{ src: 'projects/airflow.webp', caption: 'The five steps that run on every schedule', fit: 'contain' }],
+    },
+    {
+      title: 'Kubernetes with Helm',
+      tagline: 'Every piece by hand, then one command.',
+      description:
+        'Most people copy Kubernetes commands until something works. I built every piece by hand first, so I would know why it works.',
+      story:
+        "Kubernetes runs most of the modern internet, and it's easy to use it without really understanding it. I didn't want that. I deployed a full to do app on a small cluster on my laptop and wrote every piece by hand: deployments, storage that survives restarts, settings kept out of the code, and one front door for all traffic. Then I broke it on purpose. When the API started before the database was ready, Kubernetes noticed, restarted it, and it healed itself. Finally I packaged it all with Helm, so installing, upgrading or rolling back takes one command.",
+      built: [
+        'Gave each part of the app its own deployment, with passwords and settings kept out of the code.',
+        'Set up one entry point that sends website traffic and API traffic to the right place.',
+        'Added health checks so the app recovers on its own when something starts too early.',
+        'Packaged everything as a Helm chart for one command installs, upgrades and rollbacks.',
+      ],
+      stack: ['Kubernetes', 'Helm', 'Docker', 'NGINX'],
+      status: 'Open source',
+      link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/kubernetes-deployment' },
+      images: [{ src: 'projects/kubernetes.webp', caption: 'How the app runs on Kubernetes', fit: 'contain' }],
+    },
+    {
+      title: 'Automated Deployment Pipeline',
+      tagline: 'From git push to live server, hands off.',
+      description:
+        'If shipping software needs a checklist, someone will eventually skip a step. So I made every step automatic.',
+      story:
+        'Every team has a story about the release that went wrong because someone forgot a step. I wanted a setup where there are no steps to forget. The app is a simple to do list split into five parts, each in its own container. Terraform creates the server, Ansible sets it up, and GitHub Actions tests every change, ships it live and checks the site is healthy. From a git push to a running server, nobody touches anything.',
+      built: [
+        'Split the app into a React site, a Node.js API, MongoDB, a Redis cache and Nginx at the front.',
+        'Used Terraform to create the server, so switching clouds means changing one small block.',
+        'Used Ansible to install updates, basic security, Docker and the app itself.',
+        'Set GitHub Actions to test every push and deploy every change to main automatically.',
+      ],
+      stack: ['Terraform', 'Ansible', 'GitHub Actions', 'Docker'],
+      status: 'Open source',
+      link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/multi-service-pipeline' },
+      images: [{ src: 'projects/pipeline.webp', caption: 'How code gets from a push to the live server', fit: 'contain' }],
+    },
+    {
+      title: 'GitOps with ArgoCD',
+      tagline: 'Push to Git. The cluster does the rest.',
+      description:
+        'What if deploying meant just pushing to Git, and the servers fixed themselves whenever someone meddled with them?',
+      story:
+        "Here's a fun test: change a live server by hand and see if anyone notices. With GitOps, the system notices. I set up ArgoCD to watch a folder in my Git repository and keep a Kubernetes cluster matching it at all times. I deployed the app without typing a single deploy command. When I scaled it up by hand, ArgoCD quietly scaled it back down to match Git. When I pushed a change, it rolled it out on its own. Undoing a mistake is as easy as reverting a commit.",
+      built: [
+        'Deployed the app straight from Git, with no manual deploy commands.',
+        'Watched ArgoCD undo a manual change to put the cluster back the way Git says.',
+        'Pushed a change and let ArgoCD notice it and roll it out by itself.',
+      ],
+      stack: ['ArgoCD', 'Kubernetes', 'GitOps'],
+      status: 'Open source',
+      link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/gitops-argocd' },
+      images: [
+        { src: 'projects/argocd-application.webp', caption: 'The app inside ArgoCD' },
+        { src: 'projects/argocd-tree.webp', caption: 'Everything ArgoCD manages' },
+        { src: 'projects/argocd-autosync.webp', caption: 'ArgoCD rolling out a new commit by itself' },
+      ],
+    },
+    {
+      title: 'Server Monitoring',
+      tagline: 'Hear about trouble before your users do.',
+      description:
+        'You should hear about a crash from a dashboard, not from an angry user. One command starts this whole setup.',
+      story:
+        "The worst way to learn your app is down is from a customer. I built a monitoring setup that makes sure you hear first. One command starts everything: Prometheus collects CPU, memory, traffic and response times every 15 seconds, Grafana turns them into live dashboards, and four alerts fire when something looks wrong. They wait a moment before firing, so a two second spike doesn't wake anyone up. There's even a stress test that sets the alerts off on purpose, so you can watch it all work.",
+      built: [
+        'Collected CPU, memory, disk, traffic and response times every 15 seconds.',
+        'Built live Grafana dashboards and saved them as code, so they come back identical every time.',
+        'Wrote four alerts: high CPU, high memory, server down and too many errors.',
+      ],
+      stack: ['Prometheus', 'Grafana', 'Docker'],
+      status: 'Open source',
+      link: { label: 'View on GitHub', href: 'https://github.com/likhithy99/monitoring-prometheus-grafana' },
+      images: [
+        { src: 'projects/monitoring-dashboard.webp', caption: 'Live Grafana dashboard' },
+        { src: 'projects/monitoring-targets.webp', caption: 'Everything Prometheus is watching' },
+      ],
     },
   ],
 
@@ -284,9 +450,9 @@ const config: PortfolioConfig = {
     text: "Hiring, dreaming up a product, or wrestling a bug that won't quit? My inbox is open.",
     email: 'likith.yog@gmail.com',
     links: [
-      { label: 'LinkedIn', href: LINKEDIN },
-      { label: 'GitHub', href: GITHUB },
-      { label: 'Resume', href: RESUME },
+      { label: 'LinkedIn', href: LINKEDIN, note: 'The quickest way to say hi' },
+      { label: 'GitHub', href: GITHUB, note: 'Every project on this page' },
+      { label: 'Resume', href: RESUME, note: 'PDF on Google Drive' },
     ],
   },
 };

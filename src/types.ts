@@ -1,6 +1,6 @@
 // Shapes for portfolio.config.ts. You should not need to edit this file.
 
-export type Link = { label: string; href: string };
+export type Link = { label: string; href: string; /** Optional short line shown under the label */ note?: string };
 
 /** Text with *asterisks* around a word renders that word in italic serif. */
 export type RichTitle = string;
@@ -100,13 +100,24 @@ export type ExperienceConfig = {
 
 export type Cert = { name: string; issuer: string; year: string; href?: string };
 
+export type ProjectImage = { src: string; caption: string; /** contain for charts and diagrams, cover for screenshots */ fit?: 'cover' | 'contain' };
+
 export type Project = {
   title: string;
   tagline: string;
+  /** One or two sentences for the card. */
   description: string;
   stack: string[];
   status: string;
+  /** Main link: the live app, or GitHub. */
   link?: Link;
+  /** Source code, shown in the story when `link` is something else. */
+  github?: string;
+  /** The longer story shown when someone opens the project. */
+  story?: string;
+  /** What I built and learned, a few short points. */
+  built?: string[];
+  images?: ProjectImage[];
 };
 
 export type Moment = { value: string; unit?: string; title: string; detail: string };
