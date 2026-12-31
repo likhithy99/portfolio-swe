@@ -37,45 +37,35 @@ export function Certifications() {
 }
 
 function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: () => void }) {
-  const img = p.images?.[0];
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.25)]">
-      <button type="button" onClick={onOpen} className="block text-left" aria-label={`Read the story of ${p.title}`}>
-        {img && (
-          <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-paper">
-            <img
-              src={asset(img.src)}
-              alt=""
-              loading="lazy"
-              className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.03] ${
-                img.fit === 'contain' ? 'object-contain bg-white' : 'object-cover object-top'
-              }`}
-            />
-          </div>
-        )}
-        <div className="p-6 md:p-7">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] text-muted">{String(i + 1).padStart(2, '0')}</span>
-            <span className="flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              {p.status}
-            </span>
-          </div>
-          <h3 className="mt-5 text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight tracking-[-0.03em]">{p.title}</h3>
-          <p className="serif-accent mt-1 text-lg text-muted">{p.tagline}</p>
-          <p className="mt-3 leading-relaxed text-muted">{p.description}</p>
-        </div>
-      </button>
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 px-6 pb-6 md:px-7">
-        <div className="flex flex-wrap gap-1.5">
-          {p.stack.slice(0, 4).map((s) => (
-            <span key={s} className="rounded-full bg-paper px-2.5 py-1 text-[11.5px] font-medium">
-              {s}
-            </span>
-          ))}
-        </div>
-        <button type="button" onClick={onOpen} className="flex items-center gap-2 text-sm font-semibold">
-          Read the story <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.25)] md:p-7">
+      {/* soft colour wash so the glass button has something to blur */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-20 -left-12 h-56 w-56 rounded-full opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: 'radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent)' }}
+      />
+      <div className="relative flex items-center justify-between">
+        <span className="font-mono text-[11px] text-muted">{String(i + 1).padStart(2, '0')}</span>
+        <span className="flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+          {p.status}
+        </span>
+      </div>
+      <h3 className="relative mt-8 text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold leading-tight tracking-[-0.03em]">{p.title}</h3>
+      <p className="serif-accent relative mt-1 text-lg text-muted">{p.tagline}</p>
+      <p className="relative mt-3 leading-relaxed text-muted">{p.description}</p>
+      <div className="relative mt-5 flex flex-wrap gap-1.5">
+        {p.stack.slice(0, 4).map((s) => (
+          <span key={s} className="rounded-full bg-paper px-2.5 py-1 text-[11.5px] font-medium">
+            {s}
+          </span>
+        ))}
+      </div>
+      <div className="relative mt-auto pt-7">
+        <button type="button" onClick={onOpen} className="glass-btn" aria-label={`Read the story of ${p.title}`}>
+          Read the story
+          <span aria-hidden className="glass-btn__icon">→</span>
         </button>
       </div>
     </article>
