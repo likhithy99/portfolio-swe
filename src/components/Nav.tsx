@@ -10,7 +10,7 @@ export const navItems = [
   ...(config.experience?.jobs.length ? [{ id: 'experience', label: 'Experience' }] : []),
   { id: 'work', label: 'Work' },
   { id: 'skills', label: 'Skills' },
-  { id: 'moments', label: 'Moments' },
+  { id: 'moments', label: 'Leadership' },
   { id: 'contact', label: 'Contact' },
 ];
 
