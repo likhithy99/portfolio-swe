@@ -9,7 +9,7 @@ export function Certifications() {
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
           <h2 className="text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[0.95] tracking-[-0.045em]">
-            <Rich text="Always *learning.*" />
+            <Rich text="Proof on *paper.*" />
           </h2>
         </Reveal>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -39,8 +39,11 @@ export function Work() {
       <SectionLabel index={sectionIndex('work')} label="Work" />
       <Reveal>
         <h2 className="text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[0.95] tracking-[-0.045em]">
-          <Rich text="Selected *work.*" />
+          <Rich text="Built to *understand.*" />
         </h2>
+        <p className="mt-3 max-w-xl text-muted">
+          Most of these started with one question: how does this actually work? So I built it to find out.
+        </p>
       </Reveal>
       <div className="mt-12 grid gap-4 md:grid-cols-2">
         {config.projects.map((p, i) => {

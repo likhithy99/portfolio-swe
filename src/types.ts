@@ -68,7 +68,8 @@ export type Element = {
 export type SkillsConfig = {
   title: RichTitle;
   subtitle: string;
-  groups: { id: string; label: string }[];
+  /** blurb: one plain English sentence on what this group means, for recruiters. */
+  groups: { id: string; label: string; blurb?: string }[];
   elements: Element[];
 };
 

@@ -46,7 +46,7 @@ export function Skills() {
 
         {/* Detail card */}
         <Reveal delay={0.1} className="w-full lg:w-[360px]">
-          <div className="flex items-center gap-5 rounded-2xl border border-line bg-card p-4">
+          <div className="flex items-center gap-5 rounded-2xl border border-line bg-card p-4 min-h-[136px]">
             <div className="relative grid h-24 w-24 shrink-0 place-items-center rounded-xl bg-ink text-paper">
               <span className="absolute left-2 top-1.5 font-mono text-[10px] text-paper/50">{focus.n}</span>
               <AnimatePresence mode="wait">
@@ -66,7 +66,7 @@ export function Skills() {
             <div className="min-w-0">
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{groupLabel(focus.group)}</div>
               <div className="mt-1 text-xl font-bold tracking-tight">{focus.name}</div>
-              <div className="serif-accent mt-0.5 text-[17px] text-muted">{focus.note ?? 'In the toolkit.'}</div>
+              <div className="mt-1 text-[14px] leading-snug text-muted">{focus.note}</div>
             </div>
           </div>
         </Reveal>
@@ -86,6 +86,13 @@ export function Skills() {
           </button>
         ))}
       </div>
+
+      {/* What the selected group means, in one sentence */}
+      <p className="mt-5 min-h-[1.6em] max-w-2xl text-[15px] text-muted" aria-live="polite">
+        {filter === 'all'
+          ? 'Seven groups, from the brains to the smoke alarm. Pick one to see what it covers.'
+          : skills.groups.find((g) => g.id === filter)?.blurb}
+      </p>
 
       {/* Desktop: one column per group, like the groups of a periodic table */}
       <div
@@ -114,6 +121,23 @@ export function Skills() {
           <Tile key={el.symbol} el={el} dim={isDim(el)} onHover={setFocus} />
         ))}
       </div>
+      {/* Always visible summary, so nobody has to hover to understand it */}
+      <Reveal>
+        <div className="mt-14 border-t border-line pt-8">
+          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">In plain English</div>
+          <dl className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
+            {skills.groups.map((g) => (
+              <div key={g.id}>
+                <dt className="font-semibold tracking-tight">{g.label}</dt>
+                {g.blurb && <dd className="mt-1 text-[15px] text-muted">{g.blurb}</dd>}
+                <dd className="mt-1.5 text-[14px]">
+                  {skills.elements.filter((e) => e.group === g.id).map((e) => e.name).join(', ')}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Reveal>
     </section>
   );
 }
