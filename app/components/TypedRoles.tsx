@@ -39,14 +39,14 @@ export default function TypedRoles({ roles }: { roles: string[] }) {
   const shown = still ? roles.join(" · ") : text;
 
   return (
-    <p className="mt-4 font-medium" style={{ fontSize: "clamp(1.5rem, 2.8vw, 2.2rem)", lineHeight: 1.2, minHeight: "1.2em", letterSpacing: "-0.02em", color: "var(--text-2)" }}>
+    <p className="font-medium" style={{ fontSize: "clamp(1.5rem, 3vw, 2.3rem)", lineHeight: 1.2, minHeight: "1.2em" }}>
       <span className="sr-only">{roles.join(", ")}</span>
-      <span aria-hidden style={{ color: "var(--text)" }}>{shown}</span>
+      <span aria-hidden className="accent-text">{shown}</span>
       {!still && (
         <span
           aria-hidden
           className="inline-block align-[-0.12em] ml-1 w-[3px] h-[1em] rounded-full"
-          style={{ background: "var(--link)", animation: "blink 1s steps(1) infinite" }}
+          style={{ background: "var(--cyan-light)", animation: "pulse 1s steps(1) infinite" }}
         />
       )}
     </p>
