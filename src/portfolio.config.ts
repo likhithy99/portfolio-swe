@@ -34,7 +34,7 @@ const config: PortfolioConfig = {
     primaryCta: { label: 'See my work', href: '#work' },
     secondaryCta: { label: 'View resume', href: RESUME },
     quickFacts: [
-      { value: '3+ yrs', label: 'building software at real companies' },
+      { value: '4+ yrs', label: 'building software at real companies' },
       { value: '1st', label: 'of about 120 at the Boston AI Hackathon' },
     ],
   },
