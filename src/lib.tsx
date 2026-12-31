@@ -34,9 +34,9 @@ export const sectionIndex = (id: string) => {
   const order = [
     'about',
     config.experience?.jobs.length ? 'experience' : '',
+    'work',
     'skills',
     config.certifications.length ? 'certs' : '',
-    'work',
     'moments',
   ].filter(Boolean);
   return String(order.indexOf(id) + 1).padStart(2, '0');

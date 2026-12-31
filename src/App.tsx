@@ -50,9 +50,9 @@ export default function App() {
         <Hero />
         <About />
         <Experience />
+        <Work />
         <Skills />
         <Certifications />
-        <Work />
         <Moments />
         <Contact />
       </main>
