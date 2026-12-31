@@ -52,7 +52,7 @@ function Header() {
   return (
     <div className="section-pad flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div>
-        <SectionLabel index={index} label="Leadership" />
+        <SectionLabel index={index} label="Beyond Code" />
         <h2 className="text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[0.95] tracking-[-0.045em]">
           <Rich text={moments.title} />
         </h2>
