@@ -35,6 +35,9 @@ export function Certifications() {
   );
 }
 
+const CARD_COLORS = ['#2563eb', '#8b5cf6', '#ec4899', '#06b6d4', '#10b981', '#f59e0b'];
+const STATUS_COLORS: Record<string, string> = { Live: '#10b981', 'Open source': '#8b5cf6', 'In progress': '#f59e0b' };
+
 export function Work() {
   const projects = config.projects;
   const [active, setActive] = useState(0);
@@ -70,7 +73,7 @@ export function Work() {
             <Rich text="Built to *understand.*" />
           </h2>
           <p className="mt-3 max-w-xl text-muted">
-            Most of these started with one question: how does this actually work? So I built it to find out. Pick one
+            Most of these started with one question: how does this actually work? So I built it to find out. Tap any card
             to read its story.
           </p>
         </Reveal>
@@ -114,22 +117,45 @@ export function Work() {
               tabIndex={on ? 0 : -1}
               onClick={() => select(i)}
               onKeyDown={(e) => onKey(e, i)}
-              className="glass-card relative w-[240px] shrink-0 snap-start overflow-hidden rounded-2xl p-5 text-left"
+              style={{ '--c': CARD_COLORS[i % CARD_COLORS.length] } as React.CSSProperties}
+              className="glass-card proj-card group relative flex w-[264px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl text-left"
             >
-              <div className="flex items-center justify-between gap-3">
-                <span className={`font-mono text-[11px] text-muted`}>{String(i + 1).padStart(2, '0')}</span>
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${
-                    'border-line text-muted'
-                  }`}
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              <div className="relative m-2 mb-0 aspect-[16/9] overflow-hidden rounded-xl border border-line bg-white">
+                {proj.images?.[0] && (
+                  <img
+                    src={asset(proj.images[0].src)}
+                    alt=""
+                    loading="lazy"
+                    className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.06] ${
+                      proj.images[0].fit === 'contain' ? 'object-contain p-1.5' : 'object-cover object-top'
+                    }`}
+                  />
+                )}
+                <span className="proj-card__status absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.12em]">
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: STATUS_COLORS[proj.status ?? ''] ?? 'var(--c)' }} />
                   {proj.status}
                 </span>
+                <span className="absolute right-2 top-2 rounded-full bg-black/55 px-2 py-0.5 font-mono text-[10px] text-white backdrop-blur">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
               </div>
-              <div className="mt-6 truncate text-lg font-bold tracking-tight">{proj.title}</div>
-              <div className={`serif-accent mt-0.5 truncate text-[15px] text-muted`}>{proj.tagline}</div>
-              {on && <motion.span layoutId="proj-bar" className="absolute inset-x-0 bottom-0 h-1 bg-accent" />}
+              <div className="flex flex-1 flex-col px-4 pb-4 pt-3">
+                <div className="line-clamp-2 min-h-[2.6em] text-[17px] font-bold leading-[1.3] tracking-tight">{proj.title}</div>
+                <div className="serif-accent mt-0.5 line-clamp-1 text-[14.5px] text-muted">{proj.tagline}</div>
+                <div className="proj-card__cta mt-3 flex items-center gap-1.5 text-[13px] font-semibold">
+                  {on ? (
+                    <>
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: 'var(--c)' }} />
+                      Reading now
+                    </>
+                  ) : (
+                    <>
+                      Read the story <span className="transition-transform group-hover:translate-x-1">→</span>
+                    </>
+                  )}
+                </div>
+              </div>
+              {on && <motion.span layoutId="proj-bar" className="absolute inset-x-0 bottom-0 h-1" style={{ background: 'var(--c)' }} />}
             </button>
           );
         })}

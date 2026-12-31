@@ -136,7 +136,7 @@ const config: PortfolioConfig = {
 
   experience: {
     title: 'Five teams, *one habit.*',
-    subtitle: 'The problems kept changing: IoT data at L&T, computer vision and NLP at Movidu, enterprise AI at Infosys, clinical AI at Globus Medical, AI products at Ipser Labs. The habit never did. I care what happens after the code ships.',
+    subtitle: 'The problems kept changing: IoT data at L&T, computer vision and NLP at InMovidu, enterprise AI at Infosys, clinical AI at Globus Medical, AI products at Ipser Labs. The habit never did. I care what happens after the code ships.',
     jobs: [
       {
         role: 'AI Software Engineer',
@@ -188,7 +188,7 @@ const config: PortfolioConfig = {
       },
       {
         role: 'Intern',
-        company: 'Movidu Technology',
+        company: 'InMovidu Technology',
         location: 'Delhi, India · Remote',
         start: '05/2021',
         end: '08/2021',
