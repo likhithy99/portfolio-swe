@@ -177,8 +177,8 @@ const config: PortfolioConfig = {
         role: 'Software Developer Intern',
         company: 'Larsen & Toubro',
         location: 'Mysore, India',
-        start: '01/2022',
-        end: '06/2022',
+        start: '05/2020',
+        end: '08/2020',
         summary: 'Python AI and ML applications on real time IoT sensor data.',
         highlights: [
           'Developed Python AI/ML applications processing real time IoT sensor data, applying data preprocessing and model validation to ensure accuracy across 12 production environments with 99.9% uptime.',
