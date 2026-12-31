@@ -2,62 +2,37 @@
 
 import { useState } from "react";
 import { getPortfolio, type Experience } from "../data/portfolio";
-import SectionHeader from "./SectionHeader";
+import Section from "./Section";
 
-function Row({ e, n }: { e: Experience; n: number }) {
+function Role({ e }: { e: Experience }) {
   const [all, setAll] = useState(false);
   const shown = all ? e.highlights : e.highlights.slice(0, 3);
   const current = /present/i.test(e.period);
 
   return (
-    <li className="py-10 grid md:grid-cols-[120px_1fr] gap-6" style={{ borderTop: "1px solid var(--border)" }} data-reveal>
-      <div className="accent-text font-semibold" style={{ fontSize: "clamp(2.6rem, 5vw, 4rem)", lineHeight: 1 }}>
-        {String(n).padStart(2, "0")}
+    <li className="py-10 first:pt-0 grid sm:grid-cols-[170px_1fr] gap-x-10 gap-y-3" style={{ borderBottom: "1px solid var(--line)" }} data-reveal>
+      <div className="text-sm" style={{ color: "var(--muted)" }}>
+        <p className="m-0">{e.period}</p>
+        {e.location && <p className="m-0">{e.location}</p>}
+        {current && (
+          <p className="m-0 mt-2 flex items-center gap-2" style={{ color: "var(--text-2)" }}>
+            <span className="dot" /> Current
+          </p>
+        )}
       </div>
       <div>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-center gap-4">
-            {e.logo && (
-              <div className="rounded-xl bg-white p-2 shrink-0" style={{ lineHeight: 0 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={e.logo} alt="" style={{ height: 28, width: "auto" }} />
-              </div>
-            )}
-            <div>
-              <h3 className="text-2xl sm:text-3xl font-medium leading-tight">{e.role}</h3>
-              <p className="text-lg" style={{ color: "var(--text-2)" }}>
-                {e.company}
-                {e.location && <span style={{ color: "var(--muted)" }}> · {e.location}</span>}
-              </p>
-            </div>
-          </div>
-          <span className={`pill pill--mono ${current ? "gradient-border" : ""}`} style={current ? { color: "#fff" } : undefined}>
-            {current && <span className="live-dot" />}
-            {e.period}
-          </span>
-        </div>
-
-        <p className="mt-5 text-lg max-w-3xl" style={{ color: "var(--text)" }}>{e.summary}</p>
-
-        <ul className="mt-5 space-y-3 list-none p-0 max-w-3xl">
-          {shown.map((h) => (
-            <li key={h} className="flex gap-3" style={{ color: "var(--text-2)" }}>
-              <span className="mt-[0.7rem] w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--accent)" }} />
-              {h}
-            </li>
-          ))}
+        <h3 className="heading text-xl">{e.role}</h3>
+        <p className="mt-0.5" style={{ color: "var(--text-2)" }}>{e.company}</p>
+        <p className="mt-4 max-w-2xl" style={{ color: "var(--text)" }}>{e.summary}</p>
+        <ul className="mt-4 space-y-2.5 max-w-2xl pl-5 list-disc marker:text-[var(--muted)]" style={{ color: "var(--text-2)" }}>
+          {shown.map((h) => <li key={h}>{h}</li>)}
         </ul>
         {e.highlights.length > 3 && (
-          <button onClick={() => setAll((a) => !a)} className="mt-4 text-sm accent-text font-medium" aria-expanded={all}>
-            {all ? "Show less" : `Show all ${e.highlights.length} points`}
+          <button onClick={() => setAll((a) => !a)} className="link mt-3 text-[0.95rem]" aria-expanded={all}>
+            {all ? "Show less" : `Show all ${e.highlights.length}`}
           </button>
         )}
-
-        <div className="flex flex-wrap gap-2 mt-6">
-          {e.tags.map((t) => (
-            <span key={t} className="pill pill--mono">{t}</span>
-          ))}
-        </div>
+        <p className="tag mt-5">{e.tags.join(" · ")}</p>
       </div>
     </li>
   );
@@ -66,19 +41,10 @@ function Row({ e, n }: { e: Experience; n: number }) {
 export default function ExperienceSection() {
   const { experience } = getPortfolio();
   return (
-    <section id="experience" className="py-28 px-6">
-      <div className="max-w-[1400px] mx-auto">
-        <SectionHeader
-          label="Experience"
-          title="Experience"
-          intro="Four roles across AI, cloud, DevOps and backend engineering."
-        />
-        <ol className="mt-14 list-none p-0 m-0" style={{ borderBottom: "1px solid var(--border)" }}>
-          {experience.map((e, i) => (
-            <Row key={e.company} e={e} n={i + 1} />
-          ))}
-        </ol>
-      </div>
-    </section>
+    <Section id="experience" title="Experience">
+      <ol className="list-none p-0 m-0">
+        {experience.map((e) => <Role key={e.company} e={e} />)}
+      </ol>
+    </Section>
   );
 }

@@ -1,5 +1,5 @@
 import { getPortfolio } from "../data/portfolio";
-import SectionHeader from "./SectionHeader";
+import Section from "./Section";
 
 /** Leadership, community work and hobbies. Renders nothing until portfolio.json has real entries. */
 export default function BeyondWorkSection() {
@@ -7,56 +7,44 @@ export default function BeyondWorkSection() {
   if (!b.intro && b.leadership.length === 0 && b.hobbies.length === 0) return null;
 
   return (
-    <section id="beyond" className="py-28 px-6">
-      <div className="max-w-[1400px] mx-auto">
-        <SectionHeader label="Beyond work" title="Outside the code" intro={b.intro || undefined} />
+    <Section id="beyond" title="Beyond work">
+      {b.intro && (
+        <p className="text-xl leading-relaxed max-w-3xl" style={{ color: "var(--text)" }} data-reveal>{b.intro}</p>
+      )}
 
-        {b.leadership.length > 0 && (
-          <div className="mt-14">
-            <p className="eyebrow mb-5" data-reveal>Leadership and community</p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {b.leadership.map((l) => (
-                <article key={l.title + l.org} className={`card p-7 ${l.highlight ? "gradient-border" : ""}`} data-reveal>
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      {l.highlight && <p className="eyebrow accent-text mb-1">Award</p>}
-                      <h3 className="text-xl font-medium">{l.title}</h3>
-                      {l.org && <p style={{ color: "var(--text-2)" }}>{l.org}</p>}
-                    </div>
-                    {l.period && <span className="pill pill--mono">{l.period}</span>}
-                  </div>
-                  {l.points.length === 1 ? (
-                    <p className="mt-5" style={{ color: "var(--text-2)" }}>{l.points[0]}</p>
-                  ) : (
-                    <ul className="mt-5 space-y-3 list-none p-0">
-                      {l.points.map((pt) => (
-                        <li key={pt} className="flex gap-3" style={{ color: "var(--text-2)" }}>
-                          <span className="mt-[0.7rem] w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--accent)" }} />
-                          {pt}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {b.hobbies.length > 0 && (
-          <div className="mt-12">
-            <p className="eyebrow mb-5" data-reveal>When I&apos;m not working</p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {b.hobbies.map((h) => (
-                <div key={h.title} className="card p-6" data-reveal>
-                  <h3 className="text-lg font-medium">{h.title}</h3>
-                  <p className="mt-2" style={{ color: "var(--text-2)" }}>{h.text}</p>
+      {b.leadership.length > 0 && (
+        <>
+          <h3 className="heading text-lg mt-14">Teaching, leadership and community</h3>
+          <ul className="list-none p-0 m-0 mt-4">
+            {b.leadership.map((l) => (
+              <li key={l.title} className="py-6 grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1" style={{ borderBottom: "1px solid var(--line)" }} data-reveal>
+                <div>
+                  <p className="m-0 font-medium" style={{ color: "var(--text)" }}>{l.title}</p>
+                  {l.org && <p className="m-0 text-[0.95rem]" style={{ color: "var(--muted)" }}>{l.org}</p>}
+                  {l.points.map((pt) => (
+                    <p key={pt} className="m-0 mt-2 max-w-2xl" style={{ color: "var(--text-2)" }}>{pt}</p>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
+                {l.period && <p className="m-0 text-sm sm:text-right" style={{ color: "var(--muted)" }}>{l.period}</p>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {b.hobbies.length > 0 && (
+        <>
+          <h3 className="heading text-lg mt-14">When I&apos;m not working</h3>
+          <dl className="m-0 mt-4 grid sm:grid-cols-2 gap-x-12 gap-y-6" data-reveal>
+            {b.hobbies.map((h) => (
+              <div key={h.title}>
+                <dt className="font-medium" style={{ color: "var(--text)" }}>{h.title}</dt>
+                <dd className="m-0 mt-1" style={{ color: "var(--text-2)" }}>{h.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
+    </Section>
   );
 }

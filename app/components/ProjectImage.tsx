@@ -16,7 +16,7 @@ export default function ProjectImage({
   if (!img) {
     return (
       <div className="w-full h-full flex items-center justify-center p-8" style={{ background: "var(--surface-2)" }}>
-        <span className="chrome text-3xl font-semibold uppercase text-center">{title}</span>
+        <span className="heading text-2xl text-center">{title}</span>
       </div>
     );
   }
@@ -25,7 +25,7 @@ export default function ProjectImage({
   return (
     <div
       className="w-full h-full flex items-center justify-center"
-      style={{ background: img.fit === "contain" ? (isDiagram ? "#0b0d12" : "#fff") : "var(--surface-2)" }}
+      style={{ background: img.fit === "contain" ? (isDiagram ? "#17181b" : "#fff") : "var(--surface-2)" }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

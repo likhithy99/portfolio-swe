@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Kanit } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import RevealObserver from "./components/RevealObserver";
 import { getPortfolio } from "./data/portfolio";
 
-const kanit = Kanit({
-  variable: "--font-kanit",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
 });
 
 const mono = JetBrains_Mono({
@@ -33,7 +32,7 @@ const personJsonLd = {
 };
 
 // Matches the page background so mobile browser bars blend in, like iOS apps
-export const viewport: Viewport = { themeColor: "#0b0d12", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0f1012", colorScheme: "dark" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://likhith-portfolio-website.vercel.app"),
@@ -51,18 +50,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${kanit.variable} ${mono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
       <body className="min-h-screen">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <div className="ambient" aria-hidden>
-          <span />
-          <span />
-          <span />
-        </div>
-        <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] btn btn--accent">
+        <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] btn btn--primary">
           Skip to content
         </a>
         <RevealObserver />
