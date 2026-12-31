@@ -474,14 +474,24 @@ const config: PortfolioConfig = {
   githubAuto: { username: 'likhithy99', since: '2026-12-31', exclude: ['portfolio-swe'] },
 
   moments: {
-    title: "Numbers I'm *proud of.*",
-    subtitle: 'Each one has a story. Ask me about it.',
+    title: 'More than *code.*',
+    subtitle:
+      "Writing code is half the job. The other half is people: teaching them, rallying them, and speaking up for them. Here's where I've done both.",
+    stats: [
+      { value: '2', label: 'student leadership roles' },
+      { value: '33+', label: 'students tutored and mentored' },
+      { value: '1st', label: 'of 120 at a hackathon' },
+    ],
     items: [
-      { value: '1st', title: 'Top of 120 at the Boston AI Hackathon', detail: 'With an AI study assistant that turns lecture notes into personalised quizzes.' },
-      { value: '101', unit: 'M', title: 'Parameters, trained by me', detail: 'A language model I built and trained from scratch on free Kaggle GPUs.' },
-      { value: '21,900', unit: 'req/s', title: 'From my own load balancer', detail: 'GateKeeper, written in Go, with zero errors in testing.' },
-      { value: '25', unit: 'students', title: 'Tutored', detail: 'In maths and computer science, over three years.' },
-      { value: '20', unit: 'x', title: 'Faster, almost as accurate', detail: 'A small model against DistilBERT on customer reviews.' },
+      { kind: 'Team win', value: '1st', unit: 'of 120', title: 'Boston AI Hackathon', detail: 'My team took first with an AI study assistant that turns lecture notes into personalised quizzes.' },
+      { kind: 'Leadership', value: 'VP', title: 'Robotics and AI Society', detail: 'I helped run the society, which mostly meant getting people excited and keeping projects moving.' },
+      { kind: 'Leadership', value: 'Rep', title: 'Graduate Student Council', detail: 'I represented my classmates on the council and got a real look at how decisions get made.' },
+      { kind: 'Teaching', value: '2', unit: 'years', title: 'Volunteer instructor, Code for Good', detail: 'Taught high school students the basics of programming and how to make sense of data. Watching someone run their first program never gets old.' },
+      { kind: 'Mentoring', value: '8', unit: 'first years', title: 'Mentored for two years', detail: "Helped them plan coursework, fix bugs they'd been stuck on for hours, and figure out what to work on next." },
+      { kind: 'Teaching', value: '25', unit: 'students', title: 'Tutored in maths and CS', detail: 'Over three years. Most of the job was helping them stop being scared of the subject.' },
+      { kind: 'Impact', value: '200+', unit: 'analysts', title: 'Faster answers at Infosys', detail: 'The AI search I built on Azure improved their access to information by 40%.' },
+      { kind: 'Engineering', value: '101', unit: 'M', title: 'Parameters, trained by me', detail: 'A language model I built and trained from scratch on free Kaggle GPUs.' },
+      { kind: 'Engineering', value: '21,900', unit: 'req/s', title: 'From my own load balancer', detail: 'GateKeeper, written in Go, with zero errors in testing.' },
     ],
   },
 

@@ -169,9 +169,16 @@ const R = {
     text: `${NAME} is based in ${about.facts.find((f) => /based/i.test(f.label))?.value ?? 'Boston, MA'}. For anything about relocation or remote work, it's best to ask him directly.`,
     links: [mail],
   }),
+  lead: (): BotReply => ({
+    text: `Plenty. ${NAME} cares as much about lifting people as about shipping code:`,
+    bullets: (moments?.items ?? [])
+      .filter((m) => m.kind && /leader|teach|mentor|team/i.test(m.kind))
+      .map((m) => `${m.title} (${m.value}${m.unit ? ` ${m.unit}` : ''}). ${m.detail}`),
+    suggest: ['Why hire Likhith?', 'What does he do outside work?'],
+  }),
   hobbies: (): BotReply => ({ text: voice(about.paragraphs[about.paragraphs.length - 1]), suggest: ['What is he proud of?'] }),
   proud: (): BotReply => ({
-    text: 'A few numbers he is proud of:',
+    text: 'A few moments he is proud of:',
     bullets: (moments?.items ?? []).map((m) => `${m.value}${m.unit ? ` ${m.unit}` : ''}: ${m.title}. ${m.detail}`),
     suggest: ['Tell me about AutoLearn', 'Tell me about GateKeeper'],
   }),
@@ -259,7 +266,9 @@ export function answer(raw: string): BotReply {
   if (has(q, 'cloud', 'clouds')) return R.cloud();
   if (has(q, 'skill', 'skills', 'stack', 'tech', 'tools', 'toolbox', 'technologies', 'languages', 'language', 'know', 'good at', 'expertise'))
     return R.skills();
-  if (has(q, 'hobby', 'hobbies', 'free time', 'outside', 'fun', 'football', 'soccer', 'anime', 'volunteer', 'volunteering', 'teach', 'teaching', 'tutor', 'mentor', 'leadership', 'weekend', 'weekends'))
+  if (has(q, 'leadership', 'leader', 'lead', 'led', 'leading', 'mentor', 'mentored', 'mentoring', 'volunteer', 'volunteering', 'teach', 'teaching', 'taught', 'tutor', 'tutored', 'council', 'society', 'vp', 'vice president', 'community', 'teamwork', 'team player'))
+    return R.lead();
+  if (has(q, 'hobby', 'hobbies', 'free time', 'outside', 'fun', 'football', 'soccer', 'anime', 'weekend', 'weekends'))
     return R.hobbies();
   if (has(q, 'experience', 'work', 'worked', 'job', 'jobs', 'career', 'companies', 'company', 'role', 'roles', 'background', 'employer', 'employers', 'internship', 'internships', 'intern'))
     return R.experience();

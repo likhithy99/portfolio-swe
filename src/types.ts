@@ -124,7 +124,14 @@ export type Project = {
   images?: ProjectImage[];
 };
 
-export type Moment = { value: string; unit?: string; title: string; detail: string };
+export type Moment = {
+  value: string;
+  unit?: string;
+  title: string;
+  detail: string;
+  /** Short label on the card, e.g. Leadership, Teaching. Cards with the same kind share a colour. */
+  kind?: string;
+};
 
 export type PortfolioConfig = {
   site: {
@@ -150,7 +157,7 @@ export type PortfolioConfig = {
   projects: Project[];
   /** Optional. Public GitHub repos created on or after `since` show up as projects by themselves. */
   githubAuto?: { username: string; since: string; exclude?: string[] };
-  moments: { title: RichTitle; subtitle: string; items: Moment[] };
+  moments: { title: RichTitle; subtitle: string; items: Moment[]; stats?: { value: string; label: string }[] };
   contact: {
     title: RichTitle;
     text: string;
