@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import config from '../portfolio.config';
 import type { Element } from '../types';
 import { Reveal, Rich, SectionLabel, sectionIndex } from '../lib';
+import { usedIn } from '../usage';
 
 const { skills } = config;
 const numbered = skills.elements.map((e, i) => ({ ...e, n: i + 1 }));
@@ -14,31 +15,6 @@ const PALETTE = ['#8b5cf6', '#ec4899', '#2563eb', '#06b6d4', '#14b8a6', '#f59e0b
 const GROUP_COLOR: Record<string, string> = Object.fromEntries(skills.groups.map((g, i) => [g.id, PALETTE[i % PALETTE.length]]));
 const colorOf = (el: Element) => GROUP_COLOR[el.group] ?? PALETTE[0];
 
-// Where each tool shows up on this page: jobs first, then projects
-const ALIASES: Record<string, string[]> = {
-  LLMs: ['llm'],
-  'AI Agents': ['agent'],
-  'Node.js': ['node.js', 'node'],
-  'Next.js': ['next.js'],
-  'GitHub Actions': ['github actions'],
-  sklearn: ['sklearn', 'scikit'],
-  Kubernetes: ['kubernetes', 'k8s'],
-  PostgreSQL: ['postgresql', 'postgres'],
-};
-const escape = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-function usedIn(el: Element): string[] {
-  const terms = ALIASES[el.name] ?? [el.name.toLowerCase()];
-  const inStack = (stack?: string[]) => !!stack?.some((s) => s.toLowerCase() === el.name.toLowerCase());
-  const inText = (text: string) =>
-    el.name.length > 2 && terms.some((t) => new RegExp(`(^|[^a-z0-9])${escape(t)}([^a-z0-9]|$)`, 'i').test(text));
-  const jobs = (config.experience?.jobs ?? [])
-    .filter((j) => inStack(j.stack) || inText([j.summary ?? '', ...j.highlights].join(' ')))
-    .map((j) => j.company);
-  const projects = config.projects
-    .filter((p) => inStack(p.stack) || inText([p.description, p.story ?? '', ...(p.built ?? [])].join(' ')))
-    .map((p) => p.title);
-  return [...new Set([...jobs, ...(el.usedAt ?? []), ...projects])];
-}
 const USAGE = Object.fromEntries(numbered.map((e) => [e.symbol, usedIn(e)]));
 
 function Tile({ el, dim, on, onPick }: { el: Numbered; dim: boolean; on: boolean; onPick: (e: Numbered) => void }) {

@@ -8,6 +8,7 @@ import { Moments } from './components/Moments';
 import { Nav } from './components/Nav';
 import { Skills } from './components/Skills';
 import { Certifications, Work } from './components/Work';
+import { AskBot } from './components/AskBot';
 import config from './portfolio.config';
 
 export default function App() {
@@ -56,6 +57,7 @@ export default function App() {
         <Moments />
         <Contact />
       </main>
+      <AskBot />
     </>
   );
 }
