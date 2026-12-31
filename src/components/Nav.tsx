@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import config from '../portfolio.config';
 import { ThemeToggle } from './ThemeToggle';
-import { ease } from '../lib';
+import { asset, ease } from '../lib';
 
 export const navItems = [
   { id: 'home', label: 'Home' },
@@ -40,12 +40,6 @@ export function Nav() {
   }, []);
 
   const dark = active === 'contact';
-  const initials = config.site.logo
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
 
   return (
     <motion.header
@@ -55,9 +49,13 @@ export function Nav() {
       className="section-pad fixed inset-x-0 top-0 z-50 flex items-center justify-between py-4"
     >
       <a href="#home" className="flex items-center gap-2.5" aria-label="Back to top">
-        <span className={`grid h-9 w-9 place-items-center rounded-full text-[12px] font-bold transition-colors ${dark ? 'bg-paper text-ink' : 'bg-ink text-paper'}`}>
-          {initials}
-        </span>
+        <img
+          src={asset('media/avatar.webp')}
+          alt=""
+          width={36}
+          height={36}
+          className={`h-9 w-9 rounded-full object-cover ring-2 transition-shadow ${dark ? 'ring-white/80' : 'ring-ink/10'}`}
+        />
         <span
           className={`hidden text-sm font-semibold tracking-tight transition-opacity sm:block ${
             scrolled ? 'opacity-0' : 'opacity-100'
