@@ -8,7 +8,7 @@ import type { PortfolioConfig } from './types.ts';
   in any title to make it italic serif. House style: plain words, no dashes.
 */
 
-const RESUME = 'https://drive.google.com/file/d/12JWA7mUdDsblbMG_6XZqPGgFpKu1TWn_/view?usp=drive_link';
+const RESUME = 'https://drive.google.com/file/d/1aiuJS8kTrnjfWXNq0M4_030iIuz2BggM/view?usp=sharing';
 const LINKEDIN = 'https://linkedin.com/in/likhithy99';
 const GITHUB = 'https://github.com/likhithy99';
 
