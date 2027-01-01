@@ -497,7 +497,7 @@ const config: PortfolioConfig = {
   contact: {
     title: 'Got a hard *problem?*',
     text: "Hiring, dreaming up a product, or wrestling a bug that won't quit? My inbox is open.",
-    email: 'likith.yog@gmail.com',
+    email: 'likhithyogesh.patel@gmail.com',
     links: [
       { label: 'LinkedIn', href: LINKEDIN, note: 'The quickest way to say hi' },
       { label: 'GitHub', href: GITHUB, note: 'Every project on this page' },
