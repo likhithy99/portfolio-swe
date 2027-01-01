@@ -33,7 +33,6 @@ const config: PortfolioConfig = {
     videoTransparent: '',
     posterTransparent: '',
     primaryCta: { label: 'See my work', href: '#work' },
-    secondaryCta: { label: 'View resume', href: RESUME },
     quickFacts: [
       { value: '4+ yrs', label: 'shipping software for real companies' },
       { value: '101M', label: 'parameters in a model I trained from scratch' },
